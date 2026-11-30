@@ -252,7 +252,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     if(!f)return;
     if(!/^video\//.test(f.type)&&!/\.(mp4|mov|m4v|webm|3gp|avi|mkv)$/i.test(f.name)){err.textContent='That file isn\'t a video. Please pick an MP4 or MOV.';return}
     if(f.size>MAX){err.textContent='That video is over 1 GB. Please trim it or film a shorter one.';return}
-    err.textContent='';file=f;
+    err.textContent='';file=f;uploadedId=null;
     if(thumbUrl)URL.revokeObjectURL(thumbUrl);
     thumbUrl=URL.createObjectURL(f);thumb.src=thumbUrl+'#t=0.5';
     document.getElementById('fname').textContent=f.name;
@@ -273,26 +273,58 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
       .then(function(j){if(!j.ok)throw new Error(j.error||'Server error');return j});
   }
-  function retry(fn,tries){
-    return fn().catch(function(e){if(tries<=1)throw e;return new Promise(function(r){setTimeout(r,1500)}).then(function(){return retry(fn,tries-1)})});
+  // retry with growing waits (2s, 4s, 8s...) so a weak phone signal or a busy server does not kill the upload
+  function retry(fn,tries,wait){
+    wait=wait||2000;
+    return fn().catch(function(e){if(tries<=1)throw e;return new Promise(function(r){setTimeout(r,wait)}).then(function(){return retry(fn,tries-1,wait*2)})});
+  }
+  var busy=false,wake=null,uploadedId=null;
+  window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue=''}});
+  function keepAwake(on){
+    try{
+      if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}
+      else if(!on&&wake){wake.release();wake=null}
+    }catch(e){}
   }
   function b64(buf){
     var bytes=new Uint8Array(buf),s='',step=0x8000;
     for(var i=0;i<bytes.length;i+=step)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+step));
     return btoa(s);
   }
+  function progress(sent,total){
+    var pct=Math.min(100,Math.round(sent/total*100));
+    fill.style.width=pct+'%';status.textContent='Uploading your video… '+pct+'%, please keep this page open';
+  }
+  // fast path: the browser sends the file straight to Dropbox through a one-off upload link (files up to 150 MB)
+  function direct(f,person){
+    if(f.size>150*1024*1024)return Promise.reject(new Error('too big for direct'));
+    return retry(function(){return post({action:'link',name:f.name,type:f.type||'video/mp4',size:f.size,person:person})},3).then(function(l){
+      return new Promise(function(res,rej){
+        var x=new XMLHttpRequest();
+        x.open('POST',l.link);
+        x.setRequestHeader('Content-Type','application/octet-stream');
+        x.upload.onprogress=function(e){if(e.lengthComputable)progress(e.loaded,e.total)};
+        x.onload=function(){x.status===200?res(l.path):rej(new Error('Dropbox '+x.status))};
+        x.onerror=function(){rej(new Error('network'))};
+        x.ontimeout=function(){rej(new Error('timeout'))};
+        x.send(f);
+      });
+    });
+  }
   function upload(f,person){
     bar.style.display='block';fill.style.width='0';
-    return post({action:'start',name:f.name,type:f.type||'video/mp4',size:f.size,person:person}).then(function(s){
+    return direct(f,person).catch(function(){fill.style.width='0';return chunked(f,person)});
+  }
+  // backup path: 4 MB pieces through the Apps Script, slower but works for any size
+  function chunked(f,person){
+    return retry(function(){return post({action:'start',name:f.name,type:f.type||'video/mp4',size:f.size,person:person})},4).then(function(s){
       var session=s.session;
       function send(start){
         var piece=f.slice(start,Math.min(start+CHUNK,f.size));
         return piece.arrayBuffer().then(function(buf){
-          return retry(function(){return post({action:'chunk',session:session,start:start,total:f.size,data:b64(buf)})},3);
+          return retry(function(){return post({action:'chunk',session:session,start:start,total:f.size,data:b64(buf)})},6);
         }).then(function(r){
-          var sent=r.done?f.size:r.next;
-          var pct=Math.round(sent/f.size*100);
-          fill.style.width=pct+'%';status.textContent='Uploading your video… '+pct+'%';
+          progress(r.done?f.size:r.next,f.size);
           if(r.done)return r.id;
           return send(r.next);
         });
@@ -311,28 +343,31 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     document.getElementById('c-pub').classList.toggle('bad',!c.checked);if(!c.checked)miss.push('the publish permission');
     var m=form.Email.value.trim();
     if(!m){mark(form.Email,true);miss.splice(c.checked?miss.length:miss.length-1,0,'your email')}
-    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){mark(form.Email,true);err.textContent='Please check your email address.';return}
+    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){mark(form.Email,true);err.textContent='Please check your email address';return}
     else mark(form.Email,false);
-    if(miss.length){err.textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
+    if(miss.length){err.textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1');
       var first=form.querySelector('.bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
-    err.textContent='';btn.disabled=true;btn.textContent='Sending…';
+    err.textContent='';btn.disabled=true;btn.textContent='Sending…';busy=true;keepAwake(true);
 
     var data={};
     new FormData(form).forEach(function(v,k){data[k]=data[k]?data[k]+', '+v:v});
-    var step=file?upload(file,n.value.trim()):Promise.resolve('');
+    // if the video already uploaded but saving failed, a second press does not upload it again
+    var step=!file?Promise.resolve(''):uploadedId?Promise.resolve(uploadedId):upload(file,n.value.trim()).then(function(id){uploadedId=id;return id});
     step.then(function(id){
       status.textContent='Saving your answers…';
       data.videoId=id||'';
       return retry(function(){return post(data)},2);
     }).then(function(){
+      busy=false;keepAwake(false);
       form.hidden=true;
       var done=document.getElementById('done');done.hidden=false;
       if(!file)document.getElementById('done-novideo').hidden=false;
       if(window.gtag)gtag('event','video_profile_submit',{with_video:!!file});
       window.scrollTo({top:done.offsetTop-80,behavior:'smooth'});
     }).catch(function(ex){
+      busy=false;keepAwake(false);
       btn.disabled=false;btn.textContent='Submit my profile';status.textContent='';
-      err.innerHTML='Sorry, that didn\'t go through ('+String(ex.message||ex).slice(0,80)+'). Check your connection and press Send again, or message Adhis on WhatsApp.';
+      err.innerHTML='Sorry, that didn\'t go through ('+String(ex.message||ex).slice(0,80)+'), check your connection and press Submit my profile again, or message Adhis on WhatsApp';
     });
   });
 })();
