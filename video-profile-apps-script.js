@@ -10,7 +10,7 @@
 // After pasting a new version: Deploy > Manage deployments > pencil > Version: New version > Deploy.
 // The URL stays the same, so the website does not need changing.
 // The first time, run testSetup once from the editor and approve the permissions
-// (Sheets, Gmail send, external requests). Then do the Dropbox setup below.
+// (Sheets, Gmail send, external requests). Then connect Dropbox (see below).
 
 const SHEET_NAME = 'Video Profiles';
 const NOTIFY = 'admin@levenstein.net';
@@ -48,56 +48,88 @@ function doPost(e) {
   }
 }
 
-function doGet() { return ContentService.createTextOutput('ok'); }
+function doGet(e) {
+  const q = (e && e.parameter) || {};
+  if (q.dropbox || q.code || q.error) return dropboxConnect_(q);
+  return ContentService.createTextOutput('ok');
+}
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
 // ---------- video upload (Dropbox) ----------
-// Videos go straight into Dropbox, never Google Drive. One-time setup (Adhis):
-// 1. Create a Dropbox app (Scoped access, Full Dropbox, permission files.content.write).
-// 2. Project Settings > Script properties: add DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_CODE
-//    (the code from https://www.dropbox.com/oauth2/authorize?client_id=APP_KEY&token_access_type=offline&response_type=code).
-// 3. Select setupDropbox > Run. It swaps the code for a permanent refresh token and deletes the code.
+// Videos go straight into Dropbox, never Google Drive.
+// Connecting Dropbox (once, or again if it is ever disconnected), with no app secret (OAuth PKCE):
+// 1. In the editor select allowDropboxConnect > Run. That opens a 15-minute window.
+// 2. Open WEB_APP_URL + '?dropbox=connect', click Connect Dropbox and allow it in Dropbox.
+//    The page then says which Dropbox account is connected and whether the upload folder was found.
+// Dropbox app: "Golden Hour Video Upload" (dropbox.com/developers/apps), redirect URI = WEB_APP_URL.
 
 const DROPBOX_FOLDER = '/Adhistie Prianti/agents/Moneypenny/correspondence/golden-hour-club/member-video-profiles';
+const DROPBOX_APP_KEY = 'ux23brt1qqe6yik'; // public client id, not a secret (PKCE flow)
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxt26Ffp2I8b-BDGWQvJDfNVwJbSVRjaxo2Qu1umsMLe_JlcYvxau9675PFgNoU5HKl/exec';
 
-function setupDropbox() {
+function allowDropboxConnect() {
+  PropertiesService.getScriptProperties().setProperty('DBX_CONNECT_UNTIL', String(Date.now() + 15 * 60 * 1000));
+  Logger.log('Within 15 minutes open: ' + WEB_APP_URL + '?dropbox=connect');
+}
+
+function page_(msg) {
+  return HtmlService.createHtmlOutput('<div style="font:16px/1.6 sans-serif;padding:40px;max-width:640px">' + msg + '</div>')
+    .setTitle('Golden Hour Club - Dropbox');
+}
+
+function dropboxConnect_(q) {
   const props = PropertiesService.getScriptProperties();
-  const key = props.getProperty('DROPBOX_APP_KEY'), secret = props.getProperty('DROPBOX_APP_SECRET');
-  const code = props.getProperty('DROPBOX_CODE');
-  if (!key || !secret || !code) throw new Error('Add DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_CODE in Script properties first.');
+  if (Date.now() > Number(props.getProperty('DBX_CONNECT_UNTIL') || 0)) {
+    return page_('Dropbox connect is closed. Run allowDropboxConnect in the Apps Script editor first.');
+  }
+  if (q.dropbox === 'connect') {
+    const verifier = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+    const state = Utilities.getUuid();
+    props.setProperty('DBX_VERIFIER', verifier);
+    props.setProperty('DBX_STATE', state);
+    const challenge = Utilities.base64EncodeWebSafe(
+      Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, verifier, Utilities.Charset.UTF_8)).replace(/=+$/, '');
+    const url = 'https://www.dropbox.com/oauth2/authorize?client_id=' + DROPBOX_APP_KEY +
+      '&response_type=code&token_access_type=offline&code_challenge_method=S256&code_challenge=' + challenge +
+      '&redirect_uri=' + encodeURIComponent(WEB_APP_URL) + '&state=' + state;
+    return page_('<p><a href="' + url + '" target="_top" style="display:inline-block;background:#e8743b;color:#fff;' +
+      'padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700">Connect Dropbox</a></p>');
+  }
+  if (q.error) return page_('Dropbox said: ' + String(q.error_description || q.error));
+  if (!q.state || q.state !== props.getProperty('DBX_STATE')) return page_('This link has expired. Start again.');
   const res = UrlFetchApp.fetch('https://api.dropboxapi.com/oauth2/token', {
     method: 'post', muteHttpExceptions: true,
-    payload: { code: code, grant_type: 'authorization_code', client_id: key, client_secret: secret }
+    payload: { code: q.code, grant_type: 'authorization_code', client_id: DROPBOX_APP_KEY,
+      code_verifier: props.getProperty('DBX_VERIFIER'), redirect_uri: WEB_APP_URL }
   });
   const j = JSON.parse(res.getContentText());
-  if (!j.refresh_token) throw new Error('Dropbox said: ' + res.getContentText());
+  if (!j.refresh_token) return page_('Dropbox refused: ' + res.getContentText().slice(0, 300));
   props.setProperty('DROPBOX_REFRESH_TOKEN', j.refresh_token);
-  props.deleteProperty('DROPBOX_CODE');
+  ['DBX_VERIFIER', 'DBX_STATE', 'DBX_CONNECT_UNTIL'].forEach(function (k) { props.deleteProperty(k); });
   CacheService.getScriptCache().remove('DBX_TOKEN');
-  // Work out the account's root folder (team space) so paths match what Adhis sees in Dropbox.
-  const acct = dbx_('https://api.dropboxapi.com/2/users/get_current_account', null, true);
-  const root = acct.root_info && acct.root_info.root_namespace_id;
-  if (root) props.setProperty('DROPBOX_ROOT_NS', root); else props.deleteProperty('DROPBOX_ROOT_NS');
-  const meta = dbx_('https://api.dropboxapi.com/2/files/get_metadata', { path: DROPBOX_FOLDER });
-  Logger.log('Connected as ' + acct.email + '. Upload folder found: ' + meta.path_display);
+  try {
+    const acct = dbx_('https://api.dropboxapi.com/2/users/get_current_account', null, true);
+    const root = acct.root_info && acct.root_info.root_namespace_id;
+    if (root) props.setProperty('DROPBOX_ROOT_NS', root); else props.deleteProperty('DROPBOX_ROOT_NS');
+    const meta = dbx_('https://api.dropboxapi.com/2/files/get_metadata', { path: DROPBOX_FOLDER });
+    return page_('Connected as ' + acct.email + '.<br>Upload folder found: ' + meta.path_display);
+  } catch (err) {
+    return page_('Connected, but the upload folder check failed: ' + String(err.message).slice(0, 300));
+  }
 }
 
 function dbxToken_() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('DBX_TOKEN');
   if (hit) return hit;
-  const props = PropertiesService.getScriptProperties();
+  const refresh = PropertiesService.getScriptProperties().getProperty('DROPBOX_REFRESH_TOKEN');
+  if (!refresh) throw new Error('Dropbox is not connected');
   const res = UrlFetchApp.fetch('https://api.dropboxapi.com/oauth2/token', {
     method: 'post', muteHttpExceptions: true,
-    payload: {
-      grant_type: 'refresh_token',
-      refresh_token: props.getProperty('DROPBOX_REFRESH_TOKEN'),
-      client_id: props.getProperty('DROPBOX_APP_KEY'),
-      client_secret: props.getProperty('DROPBOX_APP_SECRET')
-    }
+    payload: { grant_type: 'refresh_token', refresh_token: refresh, client_id: DROPBOX_APP_KEY }
   });
   const j = JSON.parse(res.getContentText());
   if (!j.access_token) throw new Error('Dropbox token refresh failed');
