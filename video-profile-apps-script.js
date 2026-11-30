@@ -18,12 +18,13 @@ const SUBJECT = 'Golden Hour Club - new video profile';
 const FOLDER_NAME = 'Golden Hour Club - Member videos';
 const MAX_BYTES = 1024 * 1024 * 1024; // 1 GB per video
 const HEADERS = ['Timestamp', 'Name', 'WhatsApp', 'Email', 'In Bali since', 'What you do',
-  'Alter ego', 'Dinner for three', 'Recommendation', 'Most Bali thing', 'Hill you would die on',
+  'Alter ego', 'Dinner guest', 'Recommendation', 'Most Bali thing', 'Hill you would die on',
   'Building quietly', 'Best spot', 'Want to meet', 'Scooter',
   'Consent publish', 'Consent social', 'Consent contact', 'Consent company',
   'Do not publish', 'Video', 'Video received', 'Published', 'Notes'];
 // 'Video' (added 30 Nov 2026) holds the Google Drive link of the uploaded file.
 // 30 Nov 2026: 'I need' / 'I can offer' renamed to 'Dinner for three' / 'Recommendation' (new questions).
+// 30 Nov 2026: 'Dinner for three' renamed to 'Dinner guest' (dinner with one person).
 // The last three columns are for the organisers. Missing columns are inserted automatically.
 
 function doPost(e) {
