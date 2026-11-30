@@ -17,7 +17,7 @@ const NOTIFY = 'admin@levenstein.net';
 const SUBJECT = 'Golden Hour Club - new video profile';
 const FOLDER_NAME = 'Golden Hour Club - Member videos';
 const MAX_BYTES = 1024 * 1024 * 1024; // 1 GB per video
-const HEADERS = ['Timestamp', 'Name', 'WhatsApp', 'Email', 'In Bali since', 'What you do',
+const HEADERS = ['Timestamp', 'Name', 'WhatsApp', 'Email', 'Email updates', 'In Bali since', 'What you do',
   'Alter ego', 'Dinner guest', 'Recommendation', 'Most Bali thing', 'Hill you would die on',
   'Building quietly', 'Best spot', 'Want to meet', 'Scooter',
   'Consent publish', 'Consent social', 'Consent contact', 'Consent company',
@@ -25,6 +25,7 @@ const HEADERS = ['Timestamp', 'Name', 'WhatsApp', 'Email', 'In Bali since', 'Wha
 // 'Video' (added 30 Nov 2026) holds the Google Drive link of the uploaded file.
 // 30 Nov 2026: 'I need' / 'I can offer' renamed to 'Dinner for three' / 'Recommendation' (new questions).
 // 30 Nov 2026: 'Dinner for three' renamed to 'Dinner guest' (dinner with one person).
+// 30 Nov 2026: 'Email updates' added (opt-in for club news by email). The page now asks only name, WhatsApp, email and consent.
 // The last three columns are for the organisers. Missing columns are inserted automatically.
 
 function doPost(e) {
@@ -167,7 +168,7 @@ function saveProfile_(p) {
 
     const when = Utilities.formatDate(now, 'Asia/Makassar', 'd MMM yyyy, HH:mm') + ' (Bali time)';
     const lines = ['Submitted: ' + when]
-      .concat(HEADERS.slice(1, 21).map(function (h) { return h + ': ' + (val(h) || '-'); }));
+      .concat(HEADERS.slice(1, 22).map(function (h) { return h + ': ' + (val(h) || '-'); }));
     if (!video) lines.push('', 'No video attached. Ask them to send it on WhatsApp or the Dropbox link.');
     if (trap) lines.push('', 'CHECK: the hidden spam field was filled.');
     MailApp.sendEmail({
