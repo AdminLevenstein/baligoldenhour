@@ -67,6 +67,8 @@ function json_(o) {
 // Dropbox app: "Golden Hour Video Upload" (dropbox.com/developers/apps), redirect URI = WEB_APP_URL.
 
 const DROPBOX_FOLDER = '/Adhistie Prianti/agents/Moneypenny/correspondence/golden-hour-club/member-video-profiles';
+// Read-only Excel copy of the submissions sheet, refreshed after every submission (Adhis wants a Dropbox address).
+const DROPBOX_SHEET_COPY = '/Adhistie Prianti/agents/Moneypenny/correspondence/golden-hour-club/2026-11-30 Golden Hour Club Video Profile Submissions.xlsx';
 const DROPBOX_APP_KEY = 'ux23brt1qqe6yik'; // public client id, not a secret (PKCE flow)
 const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxt26Ffp2I8b-BDGWQvJDfNVwJbSVRjaxo2Qu1umsMLe_JlcYvxau9675PFgNoU5HKl/exec';
 
@@ -287,10 +289,24 @@ function saveProfile_(p) {
         console.error('Thank-you email failed: ' + err);
       }
     }
+    try { syncSheetToDropbox(); } catch (err) { console.error('Dropbox sheet copy failed: ' + err); }
     return { ok: true };
   } finally {
     lock.releaseLock();
   }
+}
+
+// Saves the whole spreadsheet as .xlsx into Dropbox (overwrites the same file). Also runnable from the editor.
+function syncSheetToDropbox() {
+  const id = SpreadsheetApp.getActiveSpreadsheet().getId();
+  const res = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx', {
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) throw new Error('Sheet export failed (' + res.getResponseCode() + ')');
+  const f = dbx_('https://content.dropboxapi.com/2/files/upload',
+    { path: DROPBOX_SHEET_COPY, mode: 'overwrite', mute: true }, false, res.getBlob().getBytes());
+  Logger.log('Saved ' + f.path_display + ' (' + f.size + ' bytes)');
+  return f.path_display;
 }
 
 // Run once from the editor (select testSetup > Run) to approve permissions.
