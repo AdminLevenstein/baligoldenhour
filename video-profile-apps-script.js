@@ -40,6 +40,7 @@ function doPost(e) {
     return json_({ ok: false, error: 'Bad request' });
   }
   try {
+    if (p.action === 'link') return json_(directLink_(p));
     if (p.action === 'start') return json_(startUpload_(p));
     if (p.action === 'chunk') return json_(uploadChunk_(p));
     return json_(saveProfile_(p));
@@ -174,6 +175,24 @@ function dbx_(url, args, noRoot, bytes) {
     throw e;
   }
   return j;
+}
+
+// Fast path: a one-off Dropbox upload URL so the browser sends the video straight to Dropbox (up to 150 MB).
+// The page falls back to the chunked path below if this fails or the file is bigger.
+function videoPath_(p) {
+  const who = String(p.person || 'member').replace(/[^\w\- ]+/g, '').trim().slice(0, 60) || 'member';
+  const ext = (String(p.name || '').match(/\.[A-Za-z0-9]{2,5}$/) || ['.mp4'])[0];
+  const stamp = Utilities.formatDate(new Date(), 'Asia/Makassar', 'yyyy-MM-dd HHmm');
+  return DROPBOX_FOLDER + '/' + stamp + ' ' + who + ext;
+}
+
+function directLink_(p) {
+  const size = Number(p.size);
+  if (!(size > 0) || size > 150 * 1024 * 1024) return { ok: false, error: 'Use chunked upload' };
+  const path = videoPath_(p);
+  const j = dbx_('https://api.dropboxapi.com/2/files/get_temporary_upload_link',
+    { commit_info: { path: path, mode: 'add', autorename: true, mute: false }, duration: 14400 });
+  return { ok: true, link: j.link, path: path };
 }
 
 function startUpload_(p) {
