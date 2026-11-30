@@ -178,6 +178,25 @@ function saveProfile_(p) {
       replyTo: /@/.test(val('Email')) ? val('Email') : NOTIFY,
       name: 'Golden Hour Club website'
     });
+    // Thank-you email to the member (added 30 Nov 2026). Only when the required fields are there.
+    const to = val('Email');
+    if (!trap && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to) && val('Name') && val('WhatsApp')) {
+      try {
+        const first = val('Name').split(/\s+/)[0];
+        MailApp.sendEmail({
+          to: to,
+          subject: "Thank you, we've received your video profile",
+          body: 'Hi ' + first + ',\n\n' +
+            'Thank you for sending your video profile to the Bali Golden Hour Club. We\'ve received it.\n\n' +
+            'We\'ll put your video in the members area on baligoldenhour.com. If you\'d like to change anything or take it down, just reply to this email or message Adhis or Gabriella on WhatsApp.\n\n' +
+            'See you at golden hour,\nBali Golden Hour Club',
+          replyTo: NOTIFY,
+          name: 'Bali Golden Hour Club'
+        });
+      } catch (err) {
+        console.error('Thank-you email failed: ' + err);
+      }
+    }
     return { ok: true };
   } finally {
     lock.releaseLock();
