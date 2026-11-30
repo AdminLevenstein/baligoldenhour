@@ -111,14 +111,22 @@ function dropboxConnect_(q) {
   ['DBX_VERIFIER', 'DBX_STATE', 'DBX_CONNECT_UNTIL'].forEach(function (k) { props.deleteProperty(k); });
   CacheService.getScriptCache().remove('DBX_TOKEN');
   try {
-    const acct = dbx_('https://api.dropboxapi.com/2/users/get_current_account', null, true);
-    const root = acct.root_info && acct.root_info.root_namespace_id;
-    if (root) props.setProperty('DROPBOX_ROOT_NS', root); else props.deleteProperty('DROPBOX_ROOT_NS');
-    const meta = dbx_('https://api.dropboxapi.com/2/files/get_metadata', { path: DROPBOX_FOLDER });
-    return page_('Connected as ' + acct.email + '.<br>Upload folder found: ' + meta.path_display);
+    return page_(checkDropbox());
   } catch (err) {
     return page_('Connected, but the upload folder check failed: ' + String(err.message).slice(0, 300));
   }
+}
+
+// Can also be run from the editor: confirms the connected account and the upload folder.
+function checkDropbox() {
+  const props = PropertiesService.getScriptProperties();
+  const acct = dbx_('https://api.dropboxapi.com/2/users/get_current_account', null, true);
+  const root = acct.root_info && acct.root_info.root_namespace_id;
+  if (root) props.setProperty('DROPBOX_ROOT_NS', root); else props.deleteProperty('DROPBOX_ROOT_NS');
+  const meta = dbx_('https://api.dropboxapi.com/2/files/get_metadata', { path: DROPBOX_FOLDER });
+  const msg = 'Connected as ' + acct.email + '. Upload folder found: ' + meta.path_display;
+  Logger.log(msg);
+  return msg;
 }
 
 function dbxToken_() {
@@ -148,13 +156,14 @@ function dbx_(url, args, noRoot, bytes) {
       function (c) { return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); });
     opt.contentType = 'application/octet-stream';
     opt.payload = bytes;
-  } else if (args) {
+  } else {
     opt.contentType = 'application/json';
-    opt.payload = JSON.stringify(args);
+    opt.payload = args ? JSON.stringify(args) : 'null';
   }
   const res = UrlFetchApp.fetch(url, opt);
   const text = res.getContentText();
-  const j = text ? JSON.parse(text) : {};
+  let j = {};
+  try { j = text ? JSON.parse(text) : {}; } catch (err) { j = { raw: text }; }
   if (res.getResponseCode() !== 200) {
     const e = new Error('Dropbox ' + res.getResponseCode() + ': ' + text.slice(0, 300));
     e.dbx = j;
