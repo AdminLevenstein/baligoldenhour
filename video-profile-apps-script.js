@@ -20,7 +20,8 @@ const HEADERS = ['Timestamp', 'Name', 'WhatsApp', 'Email', 'Email updates', 'In 
   'Alter ego', 'Dinner guest', 'Recommendation', 'Most Bali thing', 'Hill you would die on',
   'Building quietly', 'Best spot', 'Want to meet', 'Scooter',
   'Consent publish', 'Consent social', 'Consent contact', 'Consent company',
-  'Do not publish', 'Video', 'Video received', 'Published', 'Notes'];
+  'Do not publish', 'Video', 'Public video', 'Video received', 'Published', 'Notes'];
+// 'Public video' = public Dropbox link used by baligoldenhour.com/members/. Type No in 'Published' to hide someone from that page.
 // 'Video' holds the Dropbox link of the uploaded file (Google Drive links in the first test rows only).
 // 30 Nov 2026: 'I need' / 'I can offer' renamed to 'Dinner for three' / 'Recommendation' (new questions).
 // 30 Nov 2026: 'Dinner for three' renamed to 'Dinner guest' (dinner with one person).
@@ -50,6 +51,7 @@ function doPost(e) {
 
 function doGet(e) {
   const q = (e && e.parameter) || {};
+  if (q.members) return json_(membersList_());
   if (q.dropbox || q.code || q.error) return dropboxConnect_(q);
   return ContentService.createTextOutput('ok');
 }
@@ -243,8 +245,11 @@ function saveProfile_(p) {
       const name = vp.slice(DROPBOX_FOLDER.length + 1);
       video = 'https://www.dropbox.com/home' + encodeURI(DROPBOX_FOLDER) + '?preview=' + encodeURIComponent(name);
     }
+    let pub = '';
+    if (video) { try { pub = publicLink_(vp); } catch (err) { console.error('Public link failed: ' + err); } }
     const val = function (h) {
       if (h === 'Video') return video;
+      if (h === 'Public video') return pub;
       let v = String(p[h] || '').slice(0, 2000);
       if (h === 'Notes' && trap) v = '[CHECK: possible bot, hidden field held: ' + trap.slice(0, 80) + ']';
       return v;
@@ -255,7 +260,7 @@ function saveProfile_(p) {
       if (h === 'Published') return '';
       const v = val(h);
       if (!v) return '';
-      return h === 'Video' ? v : "'" + v;     // keep leading 0 in phone numbers, block formulas
+      return (h === 'Video' || h === 'Public video') ? v : "'" + v;     // keep leading 0 in phone numbers, block formulas
     }));
 
     const when = Utilities.formatDate(now, 'Asia/Makassar', 'd MMM yyyy, HH:mm') + ' (Bali time)';
@@ -289,11 +294,48 @@ function saveProfile_(p) {
         console.error('Thank-you email failed: ' + err);
       }
     }
+    CacheService.getScriptCache().remove('MEMBERS');
     try { syncSheetToDropbox(); } catch (err) { console.error('Dropbox sheet copy failed: ' + err); }
     return { ok: true };
   } finally {
     lock.releaseLock();
   }
+}
+
+// Public, view-only Dropbox link that plays straight in a <video> tag (raw=1).
+function publicLink_(path) {
+  let url = '';
+  try {
+    url = dbx_('https://api.dropboxapi.com/2/sharing/create_shared_link_with_settings',
+      { path: path, settings: { requested_visibility: 'public', audience: 'public', access: 'viewer' } }).url;
+  } catch (err) {
+    const ex = err.dbx && err.dbx.error && err.dbx.error.shared_link_already_exists;
+    if (ex && ex.metadata && ex.metadata.url) url = ex.metadata.url; else throw err;
+  }
+  return url.replace(/([?&])dl=0/, '$1raw=1');
+}
+
+// Feed for baligoldenhour.com/members/: everyone who consented, has a video and is not marked Published = No.
+function membersList_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('MEMBERS');
+  if (hit) return JSON.parse(hit);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sh || sh.getLastRow() < 2) return { ok: true, members: [] };
+  const rows = sh.getDataRange().getValues();
+  const head = rows.shift().map(String);
+  const col = function (h) { return head.indexOf(h); };
+  const cN = col('Name'), cV = col('Public video'), cC = col('Consent publish'), cP = col('Published'), cT = col('Timestamp');
+  const out = [];
+  rows.forEach(function (r) {
+    const vid = cV >= 0 ? String(r[cV] || '') : '';
+    if (!vid || String(r[cC]).trim() !== 'Yes' || /^no$/i.test(String(r[cP] || '').trim())) return;
+    out.push({ name: String(r[cN] || '').trim(), video: vid, at: r[cT] instanceof Date ? r[cT].getTime() : 0 });
+  });
+  out.sort(function (a, b) { return b.at - a.at; });
+  const res = { ok: true, members: out };
+  cache.put('MEMBERS', JSON.stringify(res), 60);
+  return res;
 }
 
 // Saves the whole spreadsheet as .xlsx into Dropbox (overwrites the same file). Also runnable from the editor.
