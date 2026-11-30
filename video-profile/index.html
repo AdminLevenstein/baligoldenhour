@@ -127,9 +127,14 @@ textarea{min-height:84px;resize:vertical}
 .consent small{display:block;color:var(--mute);font-size:.85rem;margin-top:2px}
 
 .hp{display:none!important}
-.single{max-width:760px;margin:0 auto}
-.about{margin-top:30px;padding-top:28px;border-top:1px dashed var(--line)}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"det about" "cons about";column-gap:52px;align-items:start;padding:40px 44px}
+.pf .det{grid-area:det}
+.pf .cons{grid-area:cons}
+.pf .cons .send{text-align:left}
+.pf .cons .send .btn{max-width:none}
+.about{grid-area:about;border-left:1px dashed var(--line);padding-left:52px}
 .about h3{font-size:2rem;margin:0 0 4px}
+@media(max-width:860px){.pf{grid-template-columns:1fr;grid-template-areas:"det" "about" "cons";padding:28px 22px}.about{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:24px;margin:6px 0 26px}}
 .send{margin-top:28px;text-align:center}
 .send .btn{width:100%;max-width:420px}
 .err{color:#c0392b;font-size:.92rem;margin-top:12px;min-height:1em}
@@ -159,8 +164,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   <div class="wrap">
     <span class="eyebrow">Members · Video profile</span>
     <h1>Who are you, <em>really?</em></h1>
-    <div class="tag">A minute of you, before you walk in.</div>
-    <p class="lead">We're building a members area on our website, open to everyone. Record a short video on your phone and the room knows you before the first drink. Nothing goes up without your say-so.</p>
+    <div class="tag">A minute of you, before you walk in</div>
+    <p class="lead">Record a short video on your phone, we look forward to you meeting our other members</p>
   </div>
 </header>
 
@@ -168,46 +173,43 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   <div class="hp" aria-hidden="true"><input type="text" name="ghc_trap_v4" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
   <section id="profile">
     <div class="wrap">
-      <div class="card single">
-        <div class="row">
+      <div class="card pf">
+        <div class="det">
           <div class="field"><label class="f" for="name">Your name <span class="req">· required</span></label><input id="name" name="Name" type="text" required autocomplete="name"></div>
           <div class="field"><label class="f" for="wa">WhatsApp <span class="req">· required</span></label><input id="wa" name="WhatsApp" type="tel" required autocomplete="tel" placeholder="+62 …"></div>
-        </div>
-        <div class="field">
-          <label class="f" for="email">Email <span class="req">· required</span></label>
-          <input id="email" name="Email" type="email" required autocomplete="email">
+          <div class="field"><label class="f" for="email">Email <span class="req">· required</span></label><input id="email" name="Email" type="email" required autocomplete="email"></div>
         </div>
 
         <div class="about">
-          <h3>About you</h3>
-          <p class="sub">Record a selfie video of up to 60 seconds on your phone and tell us about:</p>
+          <h3>About You</h3>
+          <p class="sub">Record a selfie video of up to 60 seconds on your phone and tell us about</p>
           <ol class="timeline">
-            <li><b>1</b><span>Your name, what you do, and who you'd like to meet in this community.</span></li>
-            <li><b>2</b><span>Choose one, then recommend it: a book, a musician or a movie. Tell us why.</span></li>
-            <li><b>3</b><span>You can have dinner with one person, dead or alive. Who would it be?</span></li>
-            <li><b>4</b><span>Finish with the most Bali thing that's ever happened to you.</span></li>
+            <li><b>1</b><span>Your name, what you do, and who you'd like to meet in this community</span></li>
+            <li><b>2</b><span>Choose one, then recommend it: a book, a musician or a movie, and tell us why</span></li>
+            <li><b>3</b><span>You can have dinner with one person, dead or alive, who would it be?</span></li>
+            <li><b>4</b><span>Finish with the most Bali thing that's ever happened to you</span></li>
           </ol>
           <label class="drop" id="drop" style="margin-top:18px">
             <input type="file" id="vid" accept="video/*" aria-label="Choose your video">
             <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
             <strong>Add your video</strong>
-            <span>Tap to record or pick one from your phone. MP4 or MOV, up to 1 GB.</span>
+            <span>Tap to record or pick one from your phone, MP4 or MOV, up to 1 GB</span>
           </label>
           <div class="file" id="file">
             <video id="thumb" muted playsinline preload="metadata"></video>
             <div class="meta"><div class="nm" id="fname"></div><div class="sz" id="fsize"></div><div class="bar" id="bar"><i></i></div></div>
             <button type="button" id="clear">Change</button>
           </div>
-          <p class="note">Only the Golden Hour Club organisers can see your video until you say it can go up.</p>
         </div>
 
-        <label class="consent" style="margin-top:26px"><input type="checkbox" name="Email updates" value="Yes"><span>Send me the latest updates from the Bali Golden Hour Club by email.<small>Optional. Unsubscribe any time.</small></span></label>
-        <label class="consent must" id="c-pub"><input type="checkbox" name="Consent publish" value="Yes" id="consent"><span><strong>Yes, publish my video</strong> on the Bali Golden Hour Club website (members area). You can ask us to take it down any time. <small>Required</small></span></label>
-
-        <div class="send">
-          <button class="btn" type="submit" id="submit">Submit my profile</button>
-          <div class="status" id="status" aria-live="polite"></div>
-          <div class="err" id="err" role="alert"></div>
+        <div class="cons">
+          <label class="consent"><input type="checkbox" name="Email updates" value="Yes"><span>Send me the latest updates from the Bali Golden Hour Club by email<small>Optional, unsubscribe any time</small></span></label>
+          <label class="consent must" id="c-pub"><input type="checkbox" name="Consent publish" value="Yes" id="consent"><span><strong>Yes, publish my video</strong> on the Bali Golden Hour Club website (members area), you can ask us to take it down any time <small>Required</small></span></label>
+          <div class="send">
+            <button class="btn" type="submit" id="submit">Submit my profile</button>
+            <div class="status" id="status" aria-live="polite"></div>
+            <div class="err" id="err" role="alert"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -218,8 +220,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   <div class="wrap">
     <div class="done" style="display:block">
       <span class="eyebrow">Received</span>
-      <h2>Got it. See you at golden hour.</h2>
-      <p id="done-msg">We'll match your video to your details and put it in the members area. Changed your mind about anything? Message Adhis or Gabriella and we'll fix it the same day.</p>
+      <h2>Got it, see you at golden hour</h2>
+      <p id="done-msg">We'll match your video to your details and put it in the members area, changed your mind about anything? Message Adhis or Gabriella and we'll fix it the same day</p>
       <p id="done-novideo" hidden>You sent your details without a video. When you've filmed it, <a href="https://www.dropbox.com/request/b4sk84te2zfoqpf4jwyd" target="_blank" rel="noopener">upload it here</a> (no account needed, name the file with your name) or send it to us on WhatsApp.</p>
       <p style="margin-top:26px"><a class="btn ghost" href="/">Back to Golden Hour Club</a></p>
     </div>
