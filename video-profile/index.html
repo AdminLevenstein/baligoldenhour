@@ -176,7 +176,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       <div class="card pf">
         <div class="det">
           <div class="field"><label class="f" for="name">Your name <span class="req">· required</span></label><input id="name" name="Name" type="text" required autocomplete="name"></div>
-          <div class="field"><label class="f" for="wa">WhatsApp <span class="req">· required</span></label><input id="wa" name="WhatsApp" type="tel" required autocomplete="tel" placeholder="+62 …"></div>
+          <div class="field"><label class="f" for="wa">WhatsApp <span class="req">· required</span></label><input id="wa" name="WhatsApp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+1 415 378 1302"><span class="hint" style="margin:6px 0 0">Include your country code, e.g. +1 415 378 1302 or +62 812 3456 7890</span></div>
           <div class="field"><label class="f" for="email">Email <span class="req">· required</span></label><input id="email" name="Email" type="email" required autocomplete="email"></div>
         </div>
 
@@ -333,13 +333,23 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     });
   }
 
+
+// WhatsApp: accept international format with country code, e.g. +1 415 378 1302 or +62 812 3456 7890.
+// 00… becomes +…, a local Indonesian 08… becomes +62 8…, bare digits get a leading +.
+function ghcWa(v){v=String(v||'').trim();if(!v)return '';var s=v.replace(/[^\d+]/g,'');var d=s.replace(/\D/g,'');if(!d)return v;
+  if(s.charAt(0)==='+')return /^\+[\d\s().-]+$/.test(v)?v.replace(/\s+/g,' '):'+'+d;
+  if(/^00/.test(d))return '+'+d.slice(2);
+  if(d.charAt(0)==='0')return '+62'+d.slice(1);
+  return '+'+d}
+function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.length<=15}
+  document.getElementById('wa').addEventListener('blur',function(){this.value=ghcWa(this.value)});
   function mark(el,bad){el.classList.toggle('bad',!!bad)}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var n=form.Name,w=form.WhatsApp,c=document.getElementById('consent');
     var miss=[];
     mark(n,!n.value.trim());if(!n.value.trim())miss.push('your name');
-    var wOk=w.value.replace(/\D/g,'').length>=8;mark(w,!wOk);if(!wOk)miss.push('a WhatsApp number');
+    w.value=ghcWa(w.value);var wOk=ghcWaOk(w.value);mark(w,!wOk);if(!wOk)miss.push('a WhatsApp number');
     document.getElementById('c-pub').classList.toggle('bad',!c.checked);if(!c.checked)miss.push('the publish permission');
     var m=form.Email.value.trim();
     if(!m){mark(form.Email,true);miss.splice(c.checked?miss.length:miss.length-1,0,'your email')}
