@@ -314,7 +314,7 @@ textarea{min-height:70px;resize:vertical}
 
       <fieldset class="on" data-step="1">
         <label class="f" for="f-name">Your name</label><input id="f-name" type="text" name="Name" required>
-        <label class="f" for="f-wa">WhatsApp number</label><input id="f-wa" type="tel" name="WhatsApp" placeholder="+62 …" required>
+        <label class="f" for="f-wa">WhatsApp number</label><input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" name="WhatsApp" placeholder="+1 415 378 1302" required><span style="display:block;font-size:.85rem;opacity:.75;margin-top:6px">Include your country code, e.g. +1 415 378 1302 or +62 812 3456 7890</span>
         <label class="f" for="f-email">Email</label><input id="f-email" type="email" name="Email" required>
         <label class="f" for="f-co">Company &amp; what it does</label><input id="f-co" type="text" name="Company" placeholder="e.g. Villa rentals, Canggu">
       </fieldset>
@@ -410,11 +410,21 @@ textarea{min-height:70px;resize:vertical}
   function show(i){step=i;sets.forEach(function(s,k){s.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.classList.toggle('on',k<=i)});
     backB.style.visibility=i?'visible':'hidden';nextB.textContent=i===sets.length-1?'Send my request':'Next';err.textContent='';
     document.querySelector('.panel').scrollTop=0}
+
+// WhatsApp: accept international format with country code, e.g. +1 415 378 1302 or +62 812 3456 7890.
+// 00… becomes +…, a local Indonesian 08… becomes +62 8…, bare digits get a leading +.
+function ghcWa(v){v=String(v||'').trim();if(!v)return '';var s=v.replace(/[^\d+]/g,'');var d=s.replace(/\D/g,'');if(!d)return v;
+  if(s.charAt(0)==='+')return /^\+[\d\s().-]+$/.test(v)?v.replace(/\s+/g,' '):'+'+d;
+  if(/^00/.test(d))return '+'+d.slice(2);
+  if(d.charAt(0)==='0')return '+62'+d.slice(1);
+  return '+'+d}
+function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.length<=15}
+  document.getElementById('f-wa').addEventListener('blur',function(){this.value=ghcWa(this.value)});
   function valid(i){
     if(i===0){var n=form.Name.value.trim(),w=form.WhatsApp.value.trim(),m=form.Email.value.trim();
       if(!n||!w||!m)return 'Please add your name, WhatsApp and email.';
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return 'Please check your email address.';
-      if(w.replace(/\D/g,'').length<8)return 'Please check your WhatsApp number.'}
+      form.WhatsApp.value=ghcWa(w);if(!ghcWaOk(w))return 'Please check your WhatsApp number, with country code (e.g. +1 415 378 1302).'}
     if(i===2&&!form.Consent.checked)return 'Please tick the box so we can invite you.';
     return ''}
   backB.addEventListener('click',function(){show(step-1)});
