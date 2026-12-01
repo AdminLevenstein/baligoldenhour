@@ -99,6 +99,7 @@ section.alt{background:linear-gradient(180deg,var(--sand),#fdeedd)}
 .file .sz{font-size:.85rem;color:var(--mute)}
 .file button{background:none;border:0;color:var(--mute);font:500 .85rem 'Jost',sans-serif;cursor:pointer;text-decoration:underline;flex:none}
 .bar{height:6px;background:var(--edge);border-radius:3px;margin-top:8px;overflow:hidden;display:none}
+.upst{font-size:.86rem;margin-top:6px;opacity:.85}.upst.ok{color:#2e7d32;font-weight:600;opacity:1}.upst.bad{color:#c0392b;opacity:1}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8743b,#f4a259);transition:width .3s}
 .note{font-size:.88rem;color:var(--mute);margin:12px 0 0}
 
@@ -193,11 +194,11 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
             <input type="file" id="vid" accept="video/*" aria-label="Choose your video">
             <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
             <strong>Add your video</strong>
-            <span>Tap to record or pick one from your phone, MP4 or MOV, up to 1 GB</span>
+            <span>Tap to record or pick one from your phone, MP4 or MOV, up to 1 GB. It starts uploading as soon as you pick it</span>
           </label>
           <div class="file" id="file">
             <video id="thumb" muted playsinline preload="metadata"></video>
-            <div class="meta"><div class="nm" id="fname"></div><div class="sz" id="fsize"></div><div class="bar" id="bar"><i></i></div></div>
+            <div class="meta"><div class="nm" id="fname"></div><div class="sz" id="fsize"></div><div class="bar" id="bar"><i></i></div><div class="upst" id="upst" aria-live="polite"></div></div>
             <button type="button" id="clear">Change</button>
           </div>
         </div>
@@ -246,6 +247,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   var vid=document.getElementById('vid'),drop=document.getElementById('drop'),box=document.getElementById('file');
   var bar=document.getElementById('bar'),fill=bar.querySelector('i'),thumb=document.getElementById('thumb');
   var file=null,thumbUrl=null;
+  var upst=document.getElementById('upst'),clearBtn=document.getElementById('clear'),uploadP=null,sending=false;
 
   function mb(n){return n>=1073741824?(n/1073741824).toFixed(1)+' GB':(n/1048576).toFixed(1)+' MB'}
   function pick(f){
@@ -258,14 +260,15 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     document.getElementById('fname').textContent=f.name;
     document.getElementById('fsize').textContent=mb(f.size);
     box.classList.add('on');drop.style.display='none';
+    startUpload();
   }
   vid.addEventListener('change',function(){pick(vid.files[0])});
   ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
   ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('over')})});
   drop.addEventListener('drop',function(e){e.preventDefault();pick(e.dataTransfer.files[0])});
   document.getElementById('clear').addEventListener('click',function(){
-    if(btn.disabled)return;
-    file=null;vid.value='';box.classList.remove('on');drop.style.display='';
+    if(btn.disabled||clearBtn.disabled)return;
+    file=null;uploadP=null;uploadedId=null;upst.textContent='';upst.className='upst';bar.style.display='none';vid.value='';box.classList.remove('on');drop.style.display='';
   });
 
   function post(obj){
@@ -293,7 +296,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   }
   function progress(sent,total){
     var pct=Math.min(100,Math.round(sent/total*100));
-    fill.style.width=pct+'%';status.textContent='Uploading your video… '+pct+'%, please keep this page open';
+    var t='Uploading your video… '+pct+'%, please keep this page open';
+    fill.style.width=pct+'%';upst.className='upst';upst.textContent=t;if(sending)status.textContent=t;
   }
   // fast path: the browser sends the file straight to Dropbox through a one-off upload link (files up to 150 MB)
   function direct(f,person){
@@ -314,6 +318,26 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   function upload(f,person){
     bar.style.display='block';fill.style.width='0';
     return direct(f,person).catch(function(){fill.style.width='0';return chunked(f,person)});
+  }
+  // the upload starts the moment a video is picked, so nobody leaves thinking it was sent when it was not;
+  // the organisers get an email as soon as it lands, even if the form is never submitted
+  function startUpload(){
+    var f=file;uploadedId=null;busy=true;keepAwake(true);clearBtn.disabled=true;
+    upst.className='upst';upst.textContent='Uploading your video… please keep this page open';
+    var p=upload(f,form.Name.value.trim()).then(function(id){
+      uploadedId=id;clearBtn.disabled=false;fill.style.width='100%';
+      upst.className='upst ok';upst.textContent='Video uploaded \u2713 Now press Submit my profile to finish';
+      if(!sending){busy=false;keepAwake(false)}
+      post({action:'uploaded',videoId:id,person:form.Name.value.trim(),WhatsApp:form.WhatsApp.value.trim(),Email:form.Email.value.trim(),file:f.name,size:f.size}).catch(function(){});
+      return id;
+    });
+    uploadP=p;
+    p.catch(function(ex){
+      if(uploadP===p)uploadP=null;clearBtn.disabled=false;
+      if(!sending){busy=false;keepAwake(false)}
+      upst.className='upst bad';upst.textContent='The video did not upload ('+String(ex.message||ex).slice(0,60)+'). Press Submit my profile to try again';
+    });
+    return p;
   }
   // backup path: 4 MB pieces through the Apps Script, slower but works for any size
   function chunked(f,person){
@@ -357,25 +381,25 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
     else mark(form.Email,false);
     if(miss.length){err.textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1');
       var first=form.querySelector('.bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
-    err.textContent='';btn.disabled=true;btn.textContent='Sending…';busy=true;keepAwake(true);
+    err.textContent='';btn.disabled=true;btn.textContent='Sending…';busy=true;sending=true;keepAwake(true);
 
     var data={};
     new FormData(form).forEach(function(v,k){data[k]=data[k]?data[k]+', '+v:v});
     // if the video already uploaded but saving failed, a second press does not upload it again
-    var step=!file?Promise.resolve(''):uploadedId?Promise.resolve(uploadedId):upload(file,n.value.trim()).then(function(id){uploadedId=id;return id});
+    var step=!file?Promise.resolve(''):uploadedId?Promise.resolve(uploadedId):(uploadP||startUpload());
     step.then(function(id){
       status.textContent='Saving your answers…';
       data.videoId=id||'';
       return retry(function(){return post(data)},2);
     }).then(function(){
-      busy=false;keepAwake(false);
+      busy=false;sending=false;keepAwake(false);
       form.hidden=true;
       var done=document.getElementById('done');done.hidden=false;
       if(!file)document.getElementById('done-novideo').hidden=false;
       if(window.gtag)gtag('event','video_profile_submit',{with_video:!!file});
       window.scrollTo({top:done.offsetTop-80,behavior:'smooth'});
     }).catch(function(ex){
-      busy=false;keepAwake(false);
+      busy=false;sending=false;keepAwake(false);
       btn.disabled=false;btn.textContent='Submit my profile';status.textContent='';
       err.innerHTML='Sorry, that didn\'t go through ('+String(ex.message||ex).slice(0,80)+'), check your connection and press Submit my profile again, or message Adhis on WhatsApp';
     });
