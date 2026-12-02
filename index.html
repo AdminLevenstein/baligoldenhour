@@ -314,7 +314,7 @@ textarea{min-height:70px;resize:vertical}
 
       <fieldset class="on" data-step="1">
         <label class="f" for="f-name">Your name</label><input id="f-name" type="text" name="Name" required>
-        <label class="f" for="f-wa">WhatsApp number</label><input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" name="WhatsApp" placeholder="+1 415 378 1302" required><span style="display:block;font-size:.85rem;opacity:.75;margin-top:6px">Include your country code, e.g. +1 415 378 1302 or +62 812 3456 7890</span>
+        <label class="f" for="f-wa">WhatsApp number</label><input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" name="WhatsApp" required>
         <label class="f" for="f-email">Email</label><input id="f-email" type="email" name="Email" required>
         <label class="f" for="f-co">Company &amp; what it does</label><input id="f-co" type="text" name="Company" placeholder="e.g. Villa rentals, Canggu">
       </fieldset>
@@ -424,7 +424,7 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
     if(i===0){var n=form.Name.value.trim(),w=form.WhatsApp.value.trim(),m=form.Email.value.trim();
       if(!n||!w||!m)return 'Please add your name, WhatsApp and email.';
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return 'Please check your email address.';
-      form.WhatsApp.value=ghcWa(w);if(!ghcWaOk(w))return 'Please check your WhatsApp number, with country code (e.g. +1 415 378 1302).'}
+      form.WhatsApp.value=ghcWa(w);if(!ghcWaOk(w))return 'Please check your WhatsApp number, with country code.'}
     if(i===2&&!form.Consent.checked)return 'Please tick the box so we can invite you.';
     return ''}
   backB.addEventListener('click',function(){show(step-1)});
