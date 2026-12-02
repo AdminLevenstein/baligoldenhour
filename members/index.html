@@ -157,6 +157,9 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .join-cta{text-align:center;margin-top:64px}
 .join-cta h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1}
 .join-cta p{color:var(--mute);margin:10px 0 24px}
+.join-cta h2{margin-top:14px}
+.join-cta .prompts{max-width:760px;margin:0 auto 30px;text-align:left;background:#fff;border-top:2px solid var(--sun2);border-radius:6px;padding:10px 28px;box-shadow:0 10px 30px rgba(58,36,24,.07)}
+@media(max-width:600px){.join-cta .prompts{padding:6px 16px}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.member figcaption{font-size:1.2rem}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 .hero{min-height:56vh}
@@ -187,9 +190,16 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   <div class="wrap">
     <div class="grid" id="grid" aria-live="polite"><p class="loading">Loading members…</p></div>
     <div class="join-cta">
+      <span class="eyebrow">Your turn</span>
       <h2>Not on the wall yet?</h2>
-      <p>Record a selfie video of up to 60 seconds and you'll appear here</p>
-      <a class="btn" href="/video-profile/">Add your video</a>
+      <p>Record a selfie video of up to 60 seconds on your phone and tell us about</p>
+      <ol class="timeline prompts">
+        <li><b>1</b><span>Your name, what you do, and who you'd like to meet in this community</span></li>
+        <li><b>2</b><span>Choose one, then recommend it: a book, a musician or a movie, and tell us why</span></li>
+        <li><b>3</b><span>You can have dinner with one person, dead or alive, who would it be?</span></li>
+        <li><b>4</b><span>Finish with the most Bali thing that's ever happened to you</span></li>
+      </ol>
+      <a class="btn" href="/video-profile/">Submit a video</a>
     </div>
   </div>
 </section>
