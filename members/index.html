@@ -154,7 +154,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .member .fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:9/16;background:linear-gradient(160deg,#e8743b,#f4a259 55%,#f7c873);color:#fff;border-radius:4px;text-decoration:none;font:700 .85rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .member .fallback span{font-size:2.6rem;line-height:1}
 .loading{grid-column:1/-1;text-align:center;color:var(--mute);font-size:1.05rem;padding:40px 0}
-.join-cta{text-align:center;margin-top:64px}
+.join-cta{text-align:center;margin-bottom:64px}
 .join-cta h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1}
 .join-cta p{color:var(--mute);margin:10px 0 24px}
 .join-cta h2{margin-top:14px}
@@ -188,7 +188,6 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 
 <section id="members">
   <div class="wrap">
-    <div class="grid" id="grid" aria-live="polite"><p class="loading">Loading members…</p></div>
     <div class="join-cta">
       <span class="eyebrow">Your turn</span>
       <h2>Not on the wall yet?</h2>
@@ -201,6 +200,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       </ol>
       <a class="btn" href="/video-profile/">Submit a video</a>
     </div>
+    <div class="grid" id="grid" aria-live="polite"><p class="loading">Loading members…</p></div>
   </div>
 </section>
 
