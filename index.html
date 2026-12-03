@@ -182,6 +182,7 @@ textarea{min-height:70px;resize:vertical}
 <header class="hero" id="top">
   <img class="poster" src="/media/hero-poster.jpg" alt="">
   <video autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.jpg"><source src="/media/hero.webm" type="video/webm"><source src="/media/hero.mp4" type="video/mp4"></video>
+  <script>(function(){var v=document.querySelector('.hero video');if(!v||!window.matchMedia('(min-width: 821px)').matches)return;var s=v.querySelectorAll('source');s[0].src='/media/hero-1080.webm';s[1].src='/media/hero-1080.mp4';v.poster='/media/hero-poster-1080.jpg';var p=document.querySelector('.hero .poster');if(p)p.src='/media/hero-poster-1080.jpg';v.load();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});})();</script>
   <div class="shade"></div>
   <div class="sunbadge"><b>Free</b><span>for the<br>first year</span></div>
   <div class="inner">
