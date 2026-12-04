@@ -67,6 +67,8 @@
 .ghc .side h3{font-size:.72rem;font-family:'Jost',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:10px}
 .ghc .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(58,36,24,.08)}
 .ghc .pcard .ph{height:150px;background:linear-gradient(140deg,#fbd5b5,#f4a259);display:flex;align-items:center;justify-content:center;font:500 3rem 'Cormorant Garamond',serif;color:#fff;background-size:cover;background-position:center}
+.ghc .pcard{position:relative}
+.ghc .pcard .lgo{display:none;position:absolute;top:110px;right:14px;width:68px;height:68px;border-radius:14px;background:#fff center/contain no-repeat;border:3px solid #fff;box-shadow:0 6px 18px rgba(58,36,24,.18)}
 .ghc .pcard .bd{padding:16px 18px 18px}
 .ghc .pcard h4{font:500 1.6rem/1.1 'Cormorant Garamond',serif;margin:0}
 .ghc .pcard .biz{font-weight:600;font-size:.92rem;margin:4px 0 0}
@@ -161,6 +163,9 @@
   <input type="text" id="what" maxlength="120" placeholder="e.g. Architecture and interiors for villas and hotels">
   <label for="llink">Link to your logo <small>(optional)</small></label>
   <input type="url" id="llink" placeholder="https://">
+  <label for="lfile">Or upload your logo <small>(PNG or JPG)</small></label>
+  <input type="file" id="lfile" accept="image/*" style="width:100%;font:400 15px 'Jost',sans-serif;padding:10px;border:1px dashed #e9d5bf;border-radius:12px;background:var(--cream)">
+  <p class="note" id="lnote" style="margin-top:6px">Your logo shows on your card next to your photo.</p>
   <label>Who would you like to meet? <small>(pick any)</small></label>
   <div class="chips" data-name="Meet">
     <label><input type="checkbox" value="Customers"><span>Customers</span></label>
@@ -256,7 +261,7 @@
 <aside class="side">
   <h3>How members will see you</h3>
   <div class="pcard">
-    <div class="ph" id="pph">GH</div>
+    <div class="ph" id="pph">GH</div><div class="lgo" id="plogo"></div>
     <div class="bd">
       <h4 id="pname">Your name</h4>
       <div class="biz" id="pbiz">Your business</div>
@@ -292,7 +297,15 @@
     $('psale').textContent='For sale: '+(v('dtitle')||rad('dtype')||'your listing')+(v('dprice')?' · '+v('dprice'):'');
   }
   $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
-  var photoData='';
+  var photoData='',logoData='';
+  function shrink(file,max,png,cb){var r=new FileReader();r.onload=function(ev){var img=new Image();img.onload=function(){
+    var k=Math.min(1,max/Math.max(img.width,img.height));var cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    var cx=cv.getContext('2d');if(!png){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}cx.drawImage(img,0,0,cv.width,cv.height);
+    var d=png?cv.toDataURL('image/png'):'';var q=.85;if(!d||d.length>45000){cx.globalCompositeOperation='destination-over';cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);d=cv.toDataURL('image/jpeg',q);while(d.length>45000&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}}
+    cb(d.length<=48000?d:'')};img.onerror=function(){cb('')};img.src=ev.target.result};r.readAsDataURL(file)}
+  function showLogo(){var e=$('plogo');if(logoData){e.style.backgroundImage='url('+logoData+')';e.style.display='block'}else{e.style.display='none'}}
+  $('lfile').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;$('lnote').textContent='Preparing your logo\u2026';
+    shrink(f,240,true,function(d){logoData=d;showLogo();$('lnote').textContent=d?'Logo added.':'That logo could not be used. Please try another file.'})});
   function store(k,x){try{if(x===undefined)return localStorage.getItem(k);localStorage.setItem(k,x)}catch(e){return null}}
   function newRef(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',s='';for(var i=0;i<24;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
   $('pfile').addEventListener('change',function(){
@@ -312,7 +325,7 @@
     if(x.type==='file'||x.name==='ghc_trap_k7')return;var key=x.id||(x.name+'#'+i);if(!(key in o))return;
     if(x.type==='checkbox'||x.type==='radio')x.checked=!!o[key];else x.value=o[key]})}
   var ref=store('ghc-intro-ref')||'';
-  try{var saved=JSON.parse(store('ghc-intro-data')||'null');if(ref&&saved){restore(saved.f||{});if(saved.p){photoData=saved.p;$('pph').style.backgroundImage='url('+photoData+')'}
+  try{var saved=JSON.parse(store('ghc-intro-data')||'null');if(ref&&saved){restore(saved.f||{});if(saved.p){photoData=saved.p;$('pph').style.backgroundImage='url('+photoData+')'}if(saved.l){logoData=saved.l;showLogo()}
     $('again').style.display='block';$('go').textContent='Update my introduction'}}catch(e){}
   $('editagain').addEventListener('click',function(){$('done').style.display='none';var b=$('go');b.style.display='';b.disabled=false;b.textContent='Update my introduction';$('you').scrollIntoView({behavior:'smooth'})});
   if(location.hash==='#deal'){$('dealon').checked=true}
@@ -339,10 +352,10 @@
       Interests:chips('Come'),
       Ideas:(trap?'[CHECK: possible bot] ':'')+intro+(listing?' || '+listing:''),
       Consent:'Introduction form: agreed to be shown as chosen ('+rad('pub')+')'};
-    if(!ref){ref=newRef();store('ghc-intro-ref',ref)}data.Ref=ref;if(photoData)data.Photo=photoData;
+    if(!ref){ref=newRef();store('ghc-intro-ref',ref)}data.Ref=ref;if(photoData)data.Photo=photoData;if(logoData)data.Logo=logoData;
     var b=$('go');b.disabled=true;b.textContent='Sending…';
     fetch(SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
-      .then(function(){store('ghc-intro-data',JSON.stringify({f:fields(),p:photoData}));$('again').style.display='none';b.style.display='none';$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'})})
+      .then(function(){store('ghc-intro-data',JSON.stringify({f:fields(),p:photoData,l:logoData}));$('again').style.display='none';b.style.display='none';$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'})})
       .catch(function(){b.disabled=false;b.textContent='Send my introduction';err.textContent='Sorry, that didn\'t go through. Please try again, or message us on WhatsApp.'});
   });
 })();
