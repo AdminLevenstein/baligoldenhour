@@ -185,6 +185,18 @@ textarea{min-height:70px;resize:vertical}
 #ldone{display:none;text-align:center;padding:20px 30px 0}
 #ldone h2{color:var(--sun);font-size:2rem}
 #ldone p{color:var(--mute)}
+
+/* ===== added 4 Dec 2026: approved listings ===== */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px;text-align:left}
+.lcard{background:#fff;border-radius:6px;padding:22px 22px 18px;box-shadow:0 10px 30px rgba(58,36,24,.08);border-top:2px solid var(--sun2)}
+.lcard .t{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.lcard h3{font-size:1.4rem;margin:6px 0 4px}
+.lcard .m{color:var(--mute);font-size:.88rem;margin:0 0 8px}
+.lcard p{color:var(--mute);font-size:.95rem;margin:0 0 8px}
+.lcard a{font-size:.85rem;font-weight:600}
+@media(min-width:761px) and (max-width:1440px){nav.top .links a{margin-left:14px;font-size:.72rem;letter-spacing:.05em}}
+@media(min-width:761px) and (max-width:1180px){nav.top .links a[href^="#"]:not(.join){display:none}}
+nav.top .brand{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -301,7 +313,8 @@ textarea{min-height:70px;resize:vertical}
       <div class="lcat"><h3>An entire business</h3><p>Selling the whole company, from a café to a villa operator.</p></div>
       <div class="lcat"><h3>Real estate</h3><p>Villas, land, leases and commercial space.</p></div>
     </div>
-    <div class="lempty">The first listings are being collected now. Send yours and it will appear here once we have checked it.</div>
+    <div class="lgrid" id="lgrid" hidden></div>
+    <div class="lempty" id="lempty">The first listings are being collected now. Send yours and it will appear here once we have checked it.</div>
     <ol class="lsteps">
       <li>Send your listing with the button below, as part of your member introduction. It takes two minutes.</li>
       <li>We read every listing and may message you on WhatsApp with a question.</li>
@@ -495,6 +508,23 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
       .catch(function(){nextB.disabled=false;nextB.textContent='Send my request';
         err.innerHTML='Sorry, that didn\'t go through. Please try again, or message us on WhatsApp.'});
   });
+})();
+</script>
+<script>
+/* approved listings: shown automatically when Status = Accepted in the Requests sheet */
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbychovhA8C1z56_YCG1hk5ODFqn2PRgi98IDENh1Me4dl_iGXs6ydNgYUPsT8MT-oLQ/exec?intros=1';
+  var g=document.getElementById('lgrid'),e=document.getElementById('lempty');if(!g)return;
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  fetch(EP).then(function(r){return r.json()}).then(function(j){
+    var L=(j&&j.listings)||[];if(!L.length)return;
+    L.forEach(function(x){var c=el('div','lcard');c.appendChild(el('div','t',x.type));c.appendChild(el('h3','',x.title));
+      var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
+      if(x.description)c.appendChild(el('p','',x.description));
+      if(x.link){var a=el('a','','More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
+      g.appendChild(c)});
+    g.hidden=false;if(e)e.style.display='none';
+  }).catch(function(){});
 })();
 </script>
 </body>
