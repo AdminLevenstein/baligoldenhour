@@ -179,6 +179,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .icard .what{font-size:.9rem;color:var(--mute);margin:2px 0 10px}
 .icard .ask{background:var(--sand);border-radius:10px;padding:9px 12px;font-size:.9rem}
 .icard .ask b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.icard .irow{display:block;font-size:.9rem;color:var(--ink);margin-top:10px;line-height:1.45}
+.icard .irow b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:700}
 .icard .lnk{margin-top:10px;font-size:.85rem;font-weight:600;display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:520px){.igrid{grid-template-columns:1fr}}
@@ -251,8 +253,9 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       c.appendChild(ph);var b=el('div','bd');b.appendChild(el('h3','',m.name));
       if(m.business)b.appendChild(el('div','biz',m.business));if(m.what)b.appendChild(el('div','what',m.what));
       if(m.ask){var a=el('div','ask');a.appendChild(el('b','','Ask me about'));a.appendChild(document.createTextNode(m.ask));b.appendChild(a)}
+      [['Most Bali thing',m.bali],['When not working',m.off],['Would like to meet',m.meet],['Would come to',m.come]].forEach(function(r){if(r[1]){var d=el('div','irow');d.appendChild(el('b','',r[0]));d.appendChild(document.createTextNode(r[1]));b.appendChild(d)}});
       var l=el('div','lnk');if(m.website)l.appendChild(lk(m.website,'Website'));if(m.linkedin)l.appendChild(lk(m.linkedin,'LinkedIn'));
-      if(m.instagram)l.appendChild(lk(m.instagram,'Instagram'));if(m.video)l.appendChild(lk(m.video,'Watch video'));
+      if(m.instagram)l.appendChild(lk(m.instagram,'Instagram'));if(m.video)l.appendChild(lk(m.video,'Watch video'));if(m.other)l.appendChild(lk(m.other,'More'));
       if(l.children.length)b.appendChild(l);c.appendChild(b);g.appendChild(c)});
     w.hidden=false;
   }).catch(function(){});
