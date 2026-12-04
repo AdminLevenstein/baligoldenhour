@@ -163,6 +163,23 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.member figcaption{font-size:1.2rem}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 .hero{min-height:56vh}
+
+/* ===== added 4 Dec 2026: member introductions ===== */
+.intros{margin-top:72px;text-align:center}
+.intros h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin-top:14px}
+.intros>p{color:var(--mute);margin:10px 0 30px}
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
+.icard{margin:0;background:#fff;border-top:2px solid var(--sun2);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(58,36,24,.07)}
+.icard .ph{height:220px;background:linear-gradient(140deg,#fbd5b5,#f4a259);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:500 3.4rem 'Cormorant Garamond',serif;color:#fff}
+.icard .bd{padding:16px 18px 18px}
+.icard h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;line-height:1.1;margin:0}
+.icard .biz{font-weight:600;font-size:.92rem;margin:4px 0 0}
+.icard .what{font-size:.9rem;color:var(--mute);margin:2px 0 10px}
+.icard .ask{background:var(--sand);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.icard .ask b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.icard .lnk{margin-top:10px;font-size:.85rem;font-weight:600;display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:520px){.igrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -201,6 +218,12 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       <a class="btn" href="/introduce.html">Introduce yourself</a>
     </div>
     <div class="grid" id="grid" aria-live="polite"><p class="loading">Loading members…</p></div>
+    <div class="intros" id="intros" hidden>
+      <span class="eyebrow">Introductions</span>
+      <h2>Member introductions</h2>
+      <p>Members who introduced themselves with our short form</p>
+      <div class="igrid" id="igrid"></div>
+    </div>
   </div>
 </section>
 
@@ -238,6 +261,28 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       list.forEach(function(m){grid.appendChild(card(m))});
     })
     .catch(function(){grid.innerHTML='<p class="loading">The member videos could not load right now, please refresh the page</p>'});
+})();
+</script>
+<script>
+/* member introductions: shown automatically when Status = Accepted in the Requests sheet */
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbychovhA8C1z56_YCG1hk5ODFqn2PRgi98IDENh1Me4dl_iGXs6ydNgYUPsT8MT-oLQ/exec?intros=1';
+  var w=document.getElementById('intros'),g=document.getElementById('igrid');if(!g)return;
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  function lk(h,t){var a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener nofollow';return a}
+  fetch(EP).then(function(r){return r.json()}).then(function(j){
+    var L=(j&&j.intros)||[];if(!L.length)return;
+    L.forEach(function(m){var c=el('figure','icard');var ph=el('div','ph');
+      if(m.photo){ph.style.backgroundImage='url("'+m.photo.replace(/"/g,'')+'")'}
+      else{var n=String(m.name||'GH').trim().split(/\s+/);ph.textContent=(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase()}
+      c.appendChild(ph);var b=el('div','bd');b.appendChild(el('h3','',m.name));
+      if(m.business)b.appendChild(el('div','biz',m.business));if(m.what)b.appendChild(el('div','what',m.what));
+      if(m.ask){var a=el('div','ask');a.appendChild(el('b','','Ask me about'));a.appendChild(document.createTextNode(m.ask));b.appendChild(a)}
+      var l=el('div','lnk');if(m.website)l.appendChild(lk(m.website,'Website'));if(m.linkedin)l.appendChild(lk(m.linkedin,'LinkedIn'));
+      if(m.instagram)l.appendChild(lk(m.instagram,'Instagram'));if(m.video)l.appendChild(lk(m.video,'Watch video'));
+      if(l.children.length)b.appendChild(l);c.appendChild(b);g.appendChild(c)});
+    w.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
