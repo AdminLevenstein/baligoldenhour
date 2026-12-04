@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E93ELSBJK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3E93ELSBJK');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduce yourself · Golden Hour Club</title>
+<meta name="description" content="Introduce yourself to the Golden Hour Club members, and list a business or property for sale for free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+.ghc{--ink:#3a2418;--mute:#8a6a55;--sun:#e8743b;--sun2:#f4a259;--peach:#fbd5b5;--cream:#fff8ef;--sand:#f6e7d4;--line:rgba(232,116,59,.28);
+ background:var(--cream);color:var(--ink);font:300 17px/1.65 'Jost',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;margin:0;padding:0 0 60px}
+.ghc *{box-sizing:border-box}
+.ghc h1,.ghc h2,.ghc h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+.ghc a{color:var(--sun)}
+.ghc .mock{background:#3a2418;color:#ffe3c7;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
+.ghc .head{background:linear-gradient(160deg,#e8743b,#f4a259 55%,#f7c873);color:#fff;padding:54px 22px 44px;text-align:center}
+.ghc .head .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.15)}
+.ghc .head h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1;margin:16px 0 10px}
+.ghc .head h1 em{font-style:italic;color:#fff8ef}
+.ghc .head p{max-width:560px;margin:0 auto;font-size:1.05rem}
+.ghc .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.ghc .toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:-22px auto 26px;position:relative;box-shadow:0 8px 26px rgba(58,36,24,.08)}
+.ghc .toc b{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
+.ghc .toc ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ghc .toc a{display:inline-block;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink);background:var(--sand);border-radius:999px;padding:6px 13px}
+.ghc .toc a span{color:var(--sun);margin-right:5px}
+.ghc .toc a.opt{background:#fff;border:1px dashed var(--line)}
+.ghc .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+@media(max-width:900px){.ghc .grid{grid-template-columns:1fr}.ghc .side{position:static!important}}
+.ghc section.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px 16px;margin:0 0 20px}
+.ghc section.card h2{font-size:1.9rem;line-height:1.1}
+.ghc .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#fff;font:700 .9rem 'Jost',sans-serif;margin-right:10px;vertical-align:4px}
+.ghc .tagopt{font:600 .68rem 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:6px;white-space:nowrap}
+.ghc .sub{color:var(--mute);margin:6px 0 16px;font-size:.98rem}
+.ghc label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}
+.ghc label small{font-weight:300;color:var(--mute)}
+.ghc input[type=text],.ghc input[type=url],.ghc input[type=email],.ghc input[type=tel],.ghc textarea,.ghc select{width:100%;font:400 16px 'Jost',sans-serif;color:var(--ink);background:var(--cream);border:1px solid #e9d5bf;border-radius:12px;padding:12px 14px;outline:none}
+.ghc input:focus,.ghc textarea:focus,.ghc select:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(232,116,59,.15)}
+.ghc textarea{min-height:84px;resize:vertical}
+.ghc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.ghc .two{grid-template-columns:1fr}.ghc section.card{padding:20px 16px 12px}}
+.ghc .drop{display:flex;align-items:center;gap:12px;border:2px dashed #ecc9a8;border-radius:14px;background:var(--cream);padding:14px;cursor:pointer}
+.ghc .drop input{display:none}
+.ghc .drop .ico{width:46px;height:46px;border-radius:12px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex:0 0 auto}
+.ghc .drop b{display:block;font-weight:600;font-size:.95rem}
+.ghc .drop small{color:var(--mute);font-size:.82rem}
+.ghc .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ghc .chips label{margin:0;font-weight:400;font-size:.9rem;cursor:pointer}
+.ghc .chips input{position:absolute;opacity:0}
+.ghc .chips span{display:inline-block;border:1px solid #e9d5bf;background:var(--cream);border-radius:999px;padding:8px 14px}
+.ghc .chips input:checked+span{background:var(--sun);border-color:var(--sun);color:#fff;font-weight:600}
+.ghc .top{display:block;text-align:right;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-top:14px}
+.ghc .deal{background:linear-gradient(180deg,#fff,#fff3e4);border:2px solid var(--sun2)}
+.ghc .deal .flag{display:inline-block;background:var(--ink);color:#ffe3c7;font:700 .68rem 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.ghc .switch{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin:0}
+.ghc .switch input{width:22px;height:22px;accent-color:#e8743b;flex:0 0 auto}
+.ghc #dealfields{display:none}
+.ghc .radio{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;font-size:.95rem;cursor:pointer}
+.ghc .radio input{margin-top:5px;accent-color:#e8743b}
+.ghc .btn{display:inline-block;background:linear-gradient(120deg,#e8743b,#f4a259 60%,#f7c873);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:700 .85rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(232,116,59,.35);width:100%}
+.ghc .fine{font-size:.82rem;color:var(--mute);text-align:center;margin:10px 0 0}
+.ghc .side{position:sticky;top:16px}
+.ghc .side h3{font-size:.72rem;font-family:'Jost',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:10px}
+.ghc .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(58,36,24,.08)}
+.ghc .pcard .ph{height:150px;background:linear-gradient(140deg,#fbd5b5,#f4a259);display:flex;align-items:center;justify-content:center;font:500 3rem 'Cormorant Garamond',serif;color:#fff;background-size:cover;background-position:center}
+.ghc .pcard .bd{padding:16px 18px 18px}
+.ghc .pcard h4{font:500 1.6rem/1.1 'Cormorant Garamond',serif;margin:0}
+.ghc .pcard .biz{font-weight:600;font-size:.92rem;margin:4px 0 0}
+.ghc .pcard .what{font-size:.9rem;color:var(--mute);margin:2px 0 10px}
+.ghc .pcard .ask{background:var(--sand);border-radius:12px;padding:9px 12px;font-size:.9rem}
+.ghc .pcard .ask b{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);display:block}
+.ghc .pcard .lnk{margin-top:10px;font-size:.82rem;font-weight:600;color:var(--sun)}
+.ghc .pcard .sale{display:none;margin-top:10px;background:var(--ink);color:#ffe3c7;border-radius:12px;padding:9px 12px;font-size:.86rem}
+.ghc .note{font-size:.82rem;color:var(--mute);margin-top:10px}
+.ghc #done{display:none;background:#fff;border:2px solid var(--sun);border-radius:16px;padding:16px;margin-top:14px;text-align:center}
+
+.ghc .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--mute);margin:16px 0 0;cursor:pointer}
+.ghc .consent input{margin-top:5px;accent-color:#e8743b;flex:0 0 auto}
+.ghc .disc{font-size:.8rem;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.ghc .err{color:#c0392b;font-size:.9rem;min-height:1em;margin-top:10px}
+.ghc .hp{display:none!important}
+.ghc .back{display:inline-block;margin:0 0 14px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.ghc .pcard .ph.img{color:transparent}
+</style>
+</head>
+<body style="margin:0">
+<div class="ghc" id="top">
+
+<div class="head">
+  <span class="eyebrow">Golden Hour Club · Members</span>
+  <h1>Introduce yourself, <em>your way</em></h1>
+  <p>Two minutes. Only your name and WhatsApp are needed. Add a photo, a video, your business or a few fun facts if you like.</p>
+</div>
+
+<div class="wrap">
+<nav class="toc">
+  <b>On this page</b>
+  <ol>
+    <li><a href="#you"><span>1</span>You</a></li>
+    <li><a href="#media"><span>2</span>Photo and video</a></li>
+    <li><a href="#business"><span>3</span>Your business</a></li>
+    <li><a href="#fun"><span>4</span>Fun stuff</a></li>
+    <li><a href="#social"><span>5</span>Social profiles</a></li>
+    <li><a class="opt" href="#deal"><span>6</span>Selling something? Free listing</a></li>
+    <li><a href="#send"><span>7</span>Send</a></li>
+  </ol>
+</nav>
+<a class="back" href="/">← Back to Golden Hour Club</a>
+
+<div class="grid">
+<form id="f" novalidate onsubmit="return false">
+<div class="hp" aria-hidden="true"><input type="text" name="ghc_trap_k7" tabindex="-1" autocomplete="new-password"></div>
+
+<section class="card" id="you">
+  <h2><span class="num">1</span>You</h2>
+  <p class="sub">The only part we need.</p>
+  <label for="name">Full name</label>
+  <input type="text" id="name" placeholder="e.g. Sekar Warni" autocomplete="name">
+  <div class="two">
+    <div><label for="wa">WhatsApp number</label><input type="tel" id="wa" placeholder="+62 …" autocomplete="tel"></div>
+    <div><label for="em">Email <small>(optional)</small></label><input type="email" id="em" placeholder="you@company.com" autocomplete="email"></div>
+  </div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="media">
+  <h2><span class="num">2</span>Photo and video <span class="tagopt">Optional</span></h2>
+  <p class="sub">A photo helps people find you at the next evening. Video is for the brave. Paste a link to where it already is online.</p>
+  <label for="plink">Link to your photo <small>(LinkedIn, Instagram, Google Drive or your website)</small></label>
+  <input type="url" id="plink" placeholder="https://">
+  <label for="vlink">Link to a short video <small>(30 to 60 seconds: YouTube, Instagram or Google Drive)</small></label>
+  <input type="url" id="vlink" placeholder="https://">
+  <p class="note">Using Google Drive? Set the file to “Anyone with the link can view”, or we will not be able to open it.</p>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="business">
+  <h2><span class="num">3</span>Your business <span class="tagopt">Optional</span></h2>
+  <p class="sub">The business you run, or the services you offer. This is what members will see next to your name.</p>
+  <div class="two">
+    <div><label for="biz">Business name</label><input type="text" id="biz" placeholder="e.g. Utara Design"></div>
+    <div><label for="url">Website</label><input type="url" id="url" placeholder="https://"></div>
+  </div>
+  <label for="what">What you do, in one line</label>
+  <input type="text" id="what" maxlength="120" placeholder="e.g. Architecture and interiors for villas and hotels">
+  <label for="llink">Link to your logo <small>(optional)</small></label>
+  <input type="url" id="llink" placeholder="https://">
+  <label>Who would you like to meet? <small>(pick any)</small></label>
+  <div class="chips" data-name="Meet">
+    <label><input type="checkbox" value="Customers"><span>Customers</span></label>
+    <label><input type="checkbox" value="Investors"><span>Investors</span></label>
+    <label><input type="checkbox" value="Partners"><span>Partners</span></label>
+    <label><input type="checkbox" value="Suppliers"><span>Suppliers</span></label>
+    <label><input type="checkbox" value="People to hire"><span>People to hire</span></label>
+    <label><input type="checkbox" value="Just good company"><span>Just good company</span></label>
+  </div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="fun">
+  <h2><span class="num">4</span>Fun stuff <span class="tagopt">Optional</span></h2>
+  <p class="sub">Answer one, two or all three. The first one goes on your name tag at the next evening.</p>
+  <label for="ask">Ask me about…</label>
+  <input type="text" id="ask" maxlength="80" placeholder="e.g. the time I shipped 40 tonnes of biochar to Japan">
+  <label for="bali">The most Bali thing that has ever happened to me</label>
+  <textarea id="bali" placeholder="A monkey, a ceremony, a scooter…"></textarea>
+  <label for="off">When I am not working you will find me…</label>
+  <input type="text" id="off" placeholder="e.g. on a padel court, at the chess table, surfing Old Man's">
+  <label>I would come to <small>(pick any)</small></label>
+  <div class="chips" data-name="Come">
+    <label><input type="checkbox" value="Sunset evenings"><span>Sunset evenings</span></label>
+    <label><input type="checkbox" value="Game night"><span>Game night</span></label>
+    <label><input type="checkbox" value="Padel"><span>Padel</span></label>
+    <label><input type="checkbox" value="Small dinners"><span>Small dinners</span></label>
+    <label><input type="checkbox" value="Business visits"><span>Business visits</span></label>
+    <label><input type="checkbox" value="I could host one"><span>I could host one</span></label>
+  </div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="social">
+  <h2><span class="num">5</span>Social profiles <span class="tagopt">Optional</span></h2>
+  <p class="sub">So members can look you up before they say hello.</p>
+  <label for="li">LinkedIn</label>
+  <input type="url" id="li" placeholder="https://www.linkedin.com/in/…">
+  <div class="two">
+    <div><label for="ig">Instagram</label><input type="text" id="ig" placeholder="@handle"></div>
+    <div><label for="other">Anything else <small>(X, YouTube, TikTok…)</small></label><input type="url" id="other" placeholder="https://"></div>
+  </div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card deal" id="deal">
+  <span class="flag">Separate section · Free listing</span>
+  <h2><span class="num">6</span>Selling something?</h2>
+  <p class="sub">If you are selling shares, a whole business or real estate, we will list it for the room at no charge and with no commission. We like deal flow too.</p>
+  <label class="switch"><input type="checkbox" id="dealon"><span><b>Yes, I have something to list</b><br><small style="color:#8a6a55">Skip this section if not. You can add a listing any time.</small></span></label>
+  <div id="dealfields">
+    <label>What are you selling?</label>
+    <div class="chips">
+      <label><input type="radio" name="dtype" value="Shares in a business"><span>Shares in a business</span></label>
+      <label><input type="radio" name="dtype" value="An entire business"><span>An entire business</span></label>
+      <label><input type="radio" name="dtype" value="Real estate"><span>Real estate</span></label>
+    </div>
+    <label for="dtitle">Headline</label>
+    <input type="text" id="dtitle" maxlength="90" placeholder="e.g. 30% of a profitable padel club in Pererenan">
+    <div class="two">
+      <div><label for="dloc">Location</label><input type="text" id="dloc" placeholder="e.g. Canggu"></div>
+      <div><label for="dprice">Asking price <small>(or “on request”)</small></label><input type="text" id="dprice" placeholder="e.g. US$ 450,000"></div>
+    </div>
+    <label for="ddesc">A few lines about it</label>
+    <textarea id="ddesc" placeholder="What it is, sales or rent it earns, why you are selling, lease years left for property."></textarea>
+    <label for="dlink">Link to more <small>(deck, listing page, photos)</small></label>
+    <input type="url" id="dlink" placeholder="https://">
+    <label>Who should see it?</label>
+    <label class="radio"><input type="radio" name="dvis" value="Public listings page and members' group" checked><span><b>Public listings page</b> and the members' group</span></label>
+    <label class="radio"><input type="radio" name="dvis" value="Members only, not on the website"><span><b>Members only</b>, in the group, not on the website</span></label>
+    <label class="radio"><input type="radio" name="dvis" value="Quietly, host introduces buyers one by one"><span><b>Quietly</b>. Only the host sees it and introduces serious buyers one by one</span></label>
+    <p class="note">We read every listing before it goes up and may message you on WhatsApp with a question.</p>
+    <p class="disc">Listings are posted by members. Golden Hour Club does not check, value or advise on any offer, is not a broker or agent, and takes no commission. Buyers should do their own checks and take their own legal and tax advice.</p>
+  </div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="send">
+  <h2><span class="num">7</span>Send</h2>
+  <p class="sub">Where may we show your introduction?</p>
+  <label class="radio"><input type="radio" name="pub" value="Members' page and group" checked><span><b>Members' page and group</b></span></label>
+  <label class="radio"><input type="radio" name="pub" value="Members' group only"><span><b>Members' group only</b>, not on the website</span></label>
+  <label class="radio"><input type="radio" name="pub" value="Nowhere, name tag and introductions only"><span><b>Nowhere</b>. Just use it for my name tag and introductions at evenings</span></label>
+  <label class="consent"><input type="checkbox" id="agree"><span>I agree my introduction (and any listing) can be shown as I chose above, and that the club may message me on WhatsApp about it.</span></label>
+  <div class="err" id="err"></div>
+  <p style="margin:14px 0 0"><button class="btn" id="go" type="button">Send my introduction</button></p>
+  <p class="fine">You can change or remove it any time by messaging us on WhatsApp.</p>
+  <div id="done"><b>Thank you, it's in.</b><br>We will check it and message you on WhatsApp if we have a question. See you at golden hour.</div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+</form>
+
+<aside class="side">
+  <h3>How members will see you</h3>
+  <div class="pcard">
+    <div class="ph" id="pph">GH</div>
+    <div class="bd">
+      <h4 id="pname">Your name</h4>
+      <div class="biz" id="pbiz">Your business</div>
+      <div class="what" id="pwhat">What you do, in one line</div>
+      <div class="ask"><b>Ask me about</b><span id="pask">…</span></div>
+      <div class="lnk" id="plnk">Website · LinkedIn</div>
+      <div class="sale" id="psale"></div>
+    </div>
+  </div>
+  <p class="note">This card fills in as you type. It is what goes on the members' page.</p>
+</aside>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var SHEET='https://script.google.com/macros/s/AKfycbychovhA8C1z56_YCG1hk5ODFqn2PRgi98IDENh1Me4dl_iGXs6ydNgYUPsT8MT-oLQ/exec';
+  var $=function(i){return document.getElementById(i)};
+  function v(i){return ($(i).value||'').trim()}
+  function chips(n){return [].slice.call(document.querySelectorAll('[data-name='+n+'] input:checked')).map(function(x){return x.value}).join(', ')}
+  function rad(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:''}
+  function upd(){
+    $('pname').textContent=v('name')||'Your name';
+    $('pbiz').textContent=v('biz')||'Your business';
+    $('pwhat').textContent=v('what')||'What you do, in one line';
+    $('pask').textContent=v('ask')||'…';
+    var l=[];if(v('url'))l.push('Website');if(v('li'))l.push('LinkedIn');if(v('ig'))l.push('Instagram');
+    $('plnk').textContent=l.length?l.join(' · '):'Website · LinkedIn';
+    var n=(v('name')||'GH').split(/\s+/);$('pph').textContent=(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase();
+    var on=$('dealon').checked;$('dealfields').style.display=on?'block':'none';
+    $('psale').style.display=on?'block':'none';
+    $('psale').textContent='For sale: '+(v('dtitle')||rad('dtype')||'your listing')+(v('dprice')?' · '+v('dprice'):'');
+  }
+  $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
+  if(location.hash==='#deal'){$('dealon').checked=true}
+  upd();
+  $('go').addEventListener('click',function(){
+    var err=$('err');err.textContent='';
+    if(!v('name')||!v('wa')){err.textContent='Please add your name and WhatsApp number.';$('you').scrollIntoView({behavior:'smooth'});return}
+    if(v('wa').replace(/\D/g,'').length<8){err.textContent='Please check your WhatsApp number.';return}
+    if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))){err.textContent='Please check your email address.';return}
+    var deal=$('dealon').checked;
+    if(deal&&!v('dtitle')){err.textContent='Please add a headline for your listing, or untick “I have something to list”.';return}
+    if(!$('agree').checked){err.textContent='Please tick the box to agree.';return}
+    var L=function(k,x){return x?k+': '+x:''};
+    var intro=['[INTRO] Show: '+rad('pub'),L('Photo link',v('plink')),L('Video link',v('vlink')),L('Logo link',v('llink')),
+      L('Ask me about',v('ask')),L('Most Bali thing',v('bali')),L('Off work',v('off')),
+      L('LinkedIn',v('li')),L('Instagram',v('ig')),L('Other',v('other'))].filter(Boolean).join(' | ');
+    var listing=deal?['[LISTING] '+(rad('dtype')||'type not chosen'),v('dtitle'),L('Location',v('dloc')),L('Price',v('dprice')),
+      v('ddesc'),L('Link',v('dlink')),'Visibility: '+rad('dvis')].filter(Boolean).join(' | '):'';
+    var trap=document.querySelector('[name=ghc_trap_k7]').value;
+    var data={Name:v('name'),WhatsApp:v('wa'),Email:v('em'),
+      Company:[v('biz'),v('what'),v('url')].filter(Boolean).join(' | '),
+      Role:deal?'MEMBER INTRO + LISTING':'MEMBER INTRO',
+      Industry:chips('Meet')?'Wants to meet: '+chips('Meet'):'',
+      Interests:chips('Come'),
+      Ideas:(trap?'[CHECK: possible bot] ':'')+intro+(listing?' || '+listing:''),
+      Consent:'Introduction form: agreed to be shown as chosen ('+rad('pub')+')'};
+    var b=$('go');b.disabled=true;b.textContent='Sending…';
+    fetch(SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
+      .then(function(){b.style.display='none';$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'})})
+      .catch(function(){b.disabled=false;b.textContent='Send my introduction';err.textContent='Sorry, that didn\'t go through. Please try again, or message us on WhatsApp.'});
+  });
+})();
+</script>
+</body>
+</html>
