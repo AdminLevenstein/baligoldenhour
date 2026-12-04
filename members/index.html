@@ -181,6 +181,13 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .icard .ask b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
 .icard .irow{display:block;font-size:.9rem;color:var(--ink);margin-top:10px;line-height:1.45}
 .icard .irow b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:700}
+.mindex{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 34px;max-width:900px}
+.mindex a{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.mindex a:hover{border-color:var(--sun);color:var(--sun)}
+.icard{scroll-margin-top:90px}
+.icard .sale{margin-top:12px;background:var(--ink);color:#ffe3c7;border-radius:10px;padding:10px 12px;font-size:.85rem;line-height:1.45}
+.icard .sale b{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase}
+.icard .gtop{display:block;text-align:right;margin-top:14px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);text-decoration:none}
 .icard .lnk{margin-top:10px;font-size:.85rem;font-weight:600;display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:520px){.igrid{grid-template-columns:1fr}}
@@ -209,7 +216,14 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 
 <section id="members">
   <div class="wrap">
-    <div class="join-cta">
+    <div class="intros" id="intros" hidden>
+      <span class="eyebrow">Members</span>
+      <h2>Member introductions</h2>
+      <p>Tap a name to jump to that member</p>
+      <nav class="mindex" id="mindex" aria-label="Member index"></nav>
+      <div class="igrid" id="igrid"></div>
+    </div>
+    <div class="join-cta" style="margin-top:72px">
       <span class="eyebrow">Your turn</span>
       <h2>Not on the wall yet?</h2>
       <p>Introduce yourself in two minutes with our short form. If you would like to add a video, record a selfie of up to 60 seconds on your phone and tell us about</p>
@@ -220,12 +234,6 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
         <li><b>4</b><span>Finish with the most Bali thing that's ever happened to you</span></li>
       </ol>
       <a class="btn" href="/introduce.html">Introduce yourself</a>
-    </div>
-    <div class="intros" id="intros" hidden>
-      <span class="eyebrow">Introductions</span>
-      <h2>Member introductions</h2>
-      <p>Members who introduced themselves with our short form</p>
-      <div class="igrid" id="igrid"></div>
     </div>
   </div>
 </section>
@@ -246,7 +254,9 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
   function lk(h,t){var a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener nofollow';return a}
   fetch(EP).then(function(r){return r.json()}).then(function(j){
     var L=(j&&j.intros)||[];if(!L.length)return;
-    L.forEach(function(m){var c=el('figure','icard');var ph=el('div','ph');
+    var ix=document.getElementById('mindex'),used={};
+    L.forEach(function(m,i){var c=el('figure','icard');var id='m-'+(String(m.name||'member').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'member');if(used[id])id+='-'+i;used[id]=1;c.id=id;
+      var a0=el('a','',m.name||'Member');a0.href='#'+id;ix.appendChild(a0);var ph=el('div','ph');
       if(m.photo){ph.style.backgroundImage='url("'+m.photo.replace(/"/g,'')+'")'}
       else{var n=String(m.name||'GH').trim().split(/\s+/);ph.textContent=(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase()}
       if(m.logo){var lg=el('div','lgo');lg.style.backgroundImage='url("'+m.logo.replace(/"/g,'')+'")';ph.appendChild(lg)}
@@ -256,7 +266,10 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       [['Most Bali thing',m.bali],['When not working',m.off],['Would like to meet',m.meet],['Would come to',m.come]].forEach(function(r){if(r[1]){var d=el('div','irow');d.appendChild(el('b','',r[0]));d.appendChild(document.createTextNode(r[1]));b.appendChild(d)}});
       var l=el('div','lnk');if(m.website)l.appendChild(lk(m.website,'Website'));if(m.linkedin)l.appendChild(lk(m.linkedin,'LinkedIn'));
       if(m.instagram)l.appendChild(lk(m.instagram,'Instagram'));if(m.video)l.appendChild(lk(m.video,'Watch video'));if(m.other)l.appendChild(lk(m.other,'More'));
-      if(l.children.length)b.appendChild(l);c.appendChild(b);g.appendChild(c)});
+      if(l.children.length)b.appendChild(l);
+      if(m.sale){var s=el('div','sale');s.appendChild(el('b','','For sale \u00b7 '+(m.sale.type||'')));s.appendChild(document.createTextNode([m.sale.title,m.sale.location,m.sale.price].filter(Boolean).join(' \u00b7 ')+(m.sale.description?' \u2014 '+m.sale.description:'')));if(m.sale.link){s.appendChild(document.createTextNode(' '));var sl=lk(m.sale.link,'Details');sl.style.color='#ffe3c7';s.appendChild(sl)}b.appendChild(s)}
+      var gt=el('a','gtop','\u2191 Go to top');gt.href='#top';b.appendChild(gt);
+      c.appendChild(b);g.appendChild(c)});
     w.hidden=false;
   }).catch(function(){});
 })();
