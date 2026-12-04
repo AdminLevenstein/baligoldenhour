@@ -171,6 +171,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
 .icard{margin:0;background:#fff;border-top:2px solid var(--sun2);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(58,36,24,.07)}
 .icard .ph{height:220px;background:linear-gradient(140deg,#fbd5b5,#f4a259);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:500 3.4rem 'Cormorant Garamond',serif;color:#fff}
+.icard .ph{position:relative}
+.icard .lgo{position:absolute;right:12px;bottom:-26px;width:64px;height:64px;border-radius:14px;background:#fff center/contain no-repeat;border:3px solid #fff;box-shadow:0 6px 18px rgba(58,36,24,.18)}
 .icard .bd{padding:16px 18px 18px}
 .icard h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;line-height:1.1;margin:0}
 .icard .biz{font-weight:600;font-size:.92rem;margin:4px 0 0}
@@ -245,6 +247,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     L.forEach(function(m){var c=el('figure','icard');var ph=el('div','ph');
       if(m.photo){ph.style.backgroundImage='url("'+m.photo.replace(/"/g,'')+'")'}
       else{var n=String(m.name||'GH').trim().split(/\s+/);ph.textContent=(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase()}
+      if(m.logo){var lg=el('div','lgo');lg.style.backgroundImage='url("'+m.logo.replace(/"/g,'')+'")';ph.appendChild(lg)}
       c.appendChild(ph);var b=el('div','bd');b.appendChild(el('h3','',m.name));
       if(m.business)b.appendChild(el('div','biz',m.business));if(m.what)b.appendChild(el('div','what',m.what));
       if(m.ask){var a=el('div','ask');a.appendChild(el('b','','Ask me about'));a.appendChild(document.createTextNode(m.ask));b.appendChild(a)}
