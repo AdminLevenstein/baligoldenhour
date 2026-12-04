@@ -165,7 +165,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .hero{min-height:56vh}
 
 /* ===== added 4 Dec 2026: member introductions ===== */
-.intros{margin-top:72px;text-align:center}
+.intros{margin-top:8px;text-align:center}
 .intros h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin-top:14px}
 .intros>p{color:var(--mute);margin:10px 0 30px}
 .igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
@@ -199,7 +199,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
     <span class="eyebrow">Members</span>
     <h1>Meet the <em>members</em></h1>
     <div class="tag">Know the room before you walk in</div>
-    <p class="lead">One short video from every member of the Bali Golden Hour Club</p>
+    <p class="lead">The people of the Bali Golden Hour Club</p>
   </div>
 </header>
 
@@ -217,7 +217,6 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
       </ol>
       <a class="btn" href="/introduce.html">Introduce yourself</a>
     </div>
-    <div class="grid" id="grid" aria-live="polite"><p class="loading">Loading members…</p></div>
     <div class="intros" id="intros" hidden>
       <span class="eyebrow">Introductions</span>
       <h2>Member introductions</h2>
@@ -232,36 +231,7 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 <a class="totop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
-(function(){
-  var ENDPOINT='https://script.google.com/macros/s/AKfycbxt26Ffp2I8b-BDGWQvJDfNVwJbSVRjaxo2Qu1umsMLe_JlcYvxau9675PFgNoU5HKl/exec';
-  var nav=document.querySelector('nav.top');
-  function ns(){nav.classList.toggle('solid',window.scrollY>80)}
-  window.addEventListener('scroll',ns,{passive:true});ns();
-  var grid=document.getElementById('grid');
-  function card(m){
-    var c=document.createElement('figure');c.className='member';
-    var v=document.createElement('video');
-    v.src=m.video;v.controls=true;v.playsInline=true;v.preload='metadata';
-    v.setAttribute('playsinline','');
-    var cap=document.createElement('figcaption');cap.textContent=m.name||'Member';
-    // some phone formats (iPhone HEVC .mov) do not play in every browser: offer the Dropbox player instead
-    v.addEventListener('error',function(){
-      var a=document.createElement('a');a.className='fallback';a.target='_blank';a.rel='noopener';
-      a.href=m.video.replace(/([?&])raw=1/,'$1dl=0');a.innerHTML='<span>&#9654;</span>Watch video';
-      c.replaceChild(a,v);
-    });
-    c.appendChild(v);c.appendChild(cap);return c;
-  }
-  fetch(ENDPOINT+'?members=1')
-    .then(function(r){return r.json()})
-    .then(function(j){
-      grid.innerHTML='';
-      var list=(j&&j.members)||[];
-      if(!list.length){grid.innerHTML='<p class="loading">No member videos yet, be the first</p>';return}
-      list.forEach(function(m){grid.appendChild(card(m))});
-    })
-    .catch(function(){grid.innerHTML='<p class="loading">The member videos could not load right now, please refresh the page</p>'});
-})();
+(function(){var nav=document.querySelector('nav.top');function ns(){nav.classList.toggle('solid',window.scrollY>80)}window.addEventListener('scroll',ns,{passive:true});ns();})();
 </script>
 <script>
 /* member introductions: shown automatically when Status = Accepted in the Requests sheet */
