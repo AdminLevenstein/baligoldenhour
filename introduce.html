@@ -17,7 +17,10 @@
 .ghc h1,.ghc h2,.ghc h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
 .ghc a{color:var(--sun)}
 .ghc .mock{background:#3a2418;color:#ffe3c7;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
-.ghc .head{background:linear-gradient(160deg,#e8743b,#f4a259 55%,#f7c873);color:#fff;padding:54px 22px 44px;text-align:center}
+.ghc .head{position:relative;background:linear-gradient(160deg,#e8743b,#f4a259 55%,#f7c873);color:#fff;padding:54px 22px 44px;text-align:center}
+.ghc .homebtn{position:absolute;top:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;color:#c2541f;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.15);-webkit-tap-highlight-color:transparent}
+.ghc .homebtn:hover,.ghc .homebtn:focus-visible{background:#fff8ef}
+@media (max-width:420px){.ghc .homebtn{top:8px;left:8px;padding:7px 12px;font-size:.72rem}}
 .ghc .head .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.15)}
 .ghc .head h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1;margin:16px 0 10px}
 .ghc .head h1 em{font-style:italic;color:#fff8ef}
@@ -93,6 +96,7 @@
 <div class="ghc" id="top">
 
 <div class="head">
+  <a class="homebtn" href="/" aria-label="Back to the Golden Hour Club home page">&larr; Home</a>
   <span class="eyebrow">Golden Hour Club · Members</span>
   <h1>Introduce yourself, <em>your way</em></h1>
   <p>Two minutes. Only your name and WhatsApp are needed. Add a photo, a video, your business or a few fun facts if you like.</p>
