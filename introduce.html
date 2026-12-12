@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Introduce yourself · Golden Hour Club</title>
-<meta name="description" content="Introduce yourself to the Golden Hour Club members, and list a business, a property or a job opening for free.">
+<meta name="description" content="Introduce yourself to the Golden Hour Club members, and list a business or property for sale for free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,6 @@
 .ghc .switch{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin:0}
 .ghc .switch input{width:22px;height:22px;accent-color:#e8743b;flex:0 0 auto}
 .ghc #dealfields{display:none}
-.ghc .jobonly{display:none}
 .ghc .radio{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;font-size:.95rem;cursor:pointer}
 .ghc .radio input{margin-top:5px;accent-color:#e8743b}
 .ghc .btn{display:inline-block;background:linear-gradient(120deg,#e8743b,#f4a259 60%,#f7c873);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:700 .85rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(232,116,59,.35);width:100%}
@@ -94,6 +93,7 @@
 </style>
 </head>
 <body style="margin:0">
+<script>if(location.hash==="#job"||location.hash==="#jobs")location.replace("/jobs#post");</script>
 <div class="ghc" id="top">
 
 <div class="head">
@@ -113,7 +113,7 @@
     <li><a href="#business"><span>3</span>Your business</a></li>
     <li><a href="#fun"><span>4</span>Fun stuff</a></li>
     <li><a href="#social"><span>5</span>Social profiles</a></li>
-    <li><a class="opt" href="#deal"><span>6</span>Selling or hiring? Free listing</a></li>
+    <li><a class="opt" href="#deal"><span>6</span>Selling something? Free listing</a></li>
     <li><a href="#send"><span>7</span>Send</a></li>
   </ol>
 </nav>
@@ -218,89 +218,33 @@
 
 <section class="card deal" id="deal">
   <span class="flag">Separate section · Free listing</span>
-  <h2><span class="num">6</span>Selling or hiring?</h2>
-  <p class="sub">If you are selling shares, a whole business or real estate, or hiring for your business, we will list it for the room at no charge and with no commission. We like deal flow too.</p>
+  <h2><span class="num">6</span>Selling something?</h2>
+  <p class="sub">If you are selling shares, a whole business or real estate, we will list it for the room at no charge and with no commission. We like deal flow too.</p>
+  <p class="note" style="margin-top:-6px">Hiring, or looking for work? Use the <a href="/jobs">job board</a> instead. It takes two minutes.</p>
   <label class="switch"><input type="checkbox" id="dealon"><span><b>Yes, I have something to list</b><br><small style="color:#8a6a55">Skip this section if not. You can add a listing any time.</small></span></label>
   <div id="dealfields">
-    <label>What are you listing?</label>
+    <label>What are you selling?</label>
     <div class="chips">
       <label><input type="radio" name="dtype" value="Shares in a business"><span>Shares in a business</span></label>
       <label><input type="radio" name="dtype" value="An entire business"><span>An entire business</span></label>
       <label><input type="radio" name="dtype" value="Real estate"><span>Real estate</span></label>
-      <label><input type="radio" name="dtype" value="Job opening" id="dtjob" data-x><span>A job opening</span></label>
     </div>
-    <label for="dtitle" id="dtitlel">Headline</label>
+    <label for="dtitle">Headline</label>
     <input type="text" id="dtitle" maxlength="90" placeholder="e.g. 30% of a profitable padel club in Pererenan">
-    <div class="jobonly">
-      <label for="jco">Business that is hiring <small>(leave empty to use your business name above)</small></label>
-      <input type="text" id="jco" maxlength="80" placeholder="e.g. Utara Design" data-x>
-    </div>
     <div class="two">
       <div><label for="dloc">Location</label><input type="text" id="dloc" placeholder="e.g. Canggu"></div>
-      <div><label for="dprice" id="dpricel">Asking price <small>(or “on request”)</small></label><input type="text" id="dprice" placeholder="e.g. US$ 450,000"></div>
+      <div><label for="dprice">Asking price <small>(or “on request”)</small></label><input type="text" id="dprice" placeholder="e.g. US$ 450,000"></div>
     </div>
-    <div class="jobonly">
-      <label>Type of job</label>
-      <div class="chips">
-        <label><input type="radio" name="jtype" id="jt1" value="Full-time" data-x><span>Full-time</span></label>
-        <label><input type="radio" name="jtype" id="jt2" value="Part-time" data-x><span>Part-time</span></label>
-        <label><input type="radio" name="jtype" id="jt3" value="Contract or project" data-x><span>Contract or project</span></label>
-        <label><input type="radio" name="jtype" id="jt4" value="Freelance" data-x><span>Freelance</span></label>
-        <label><input type="radio" name="jtype" id="jt5" value="Internship" data-x><span>Internship</span></label>
-      </div>
-      <label>Where is the work done?</label>
-      <div class="chips">
-        <label><input type="radio" name="jwhere" id="jw1" value="On-site" data-x><span>On-site</span></label>
-        <label><input type="radio" name="jwhere" id="jw2" value="Hybrid" data-x><span>Hybrid</span></label>
-        <label><input type="radio" name="jwhere" id="jw3" value="Remote" data-x><span>Remote</span></label>
-      </div>
-      <label>Experience needed</label>
-      <div class="chips">
-        <label><input type="radio" name="jlevel" id="jl1" value="Entry level" data-x><span>Entry level</span></label>
-        <label><input type="radio" name="jlevel" id="jl2" value="2 to 5 years' experience" data-x><span>2 to 5 years</span></label>
-        <label><input type="radio" name="jlevel" id="jl3" value="Senior, 5+ years" data-x><span>Senior, 5+ years</span></label>
-        <label><input type="radio" name="jlevel" id="jl4" value="Manager or director" data-x><span>Manager or director</span></label>
-      </div>
-    </div>
-    <label for="ddesc" id="ddescl">A few lines about it</label>
+    <label for="ddesc">A few lines about it</label>
     <textarea id="ddesc" placeholder="What it is, sales or rent it earns, why you are selling, lease years left for property."></textarea>
-    <div class="jobonly">
-      <label for="jreq">What you are looking for <small>(skills, experience, anything the person must have)</small></label>
-      <textarea id="jreq" maxlength="400" placeholder="e.g. 3 years running a hospitality team, good with numbers, own transport." data-x></textarea>
-      <label>Languages needed <small>(pick any)</small></label>
-      <div class="chips" data-name="JLang">
-        <label><input type="checkbox" id="jg1" value="English" data-x><span>English</span></label>
-        <label><input type="checkbox" id="jg2" value="Indonesian" data-x><span>Indonesian</span></label>
-        <label><input type="checkbox" id="jg3" value="Mandarin" data-x><span>Mandarin</span></label>
-        <label><input type="checkbox" id="jg4" value="Russian" data-x><span>Russian</span></label>
-      </div>
-      <label>Who can apply? <small>(pick any)</small></label>
-      <div class="chips" data-name="JOpen">
-        <label><input type="checkbox" id="jo1" value="Indonesian citizens" data-x><span>Indonesian citizens</span></label>
-        <label><input type="checkbox" id="jo2" value="Foreigners who already have the right to work in Indonesia" data-x><span>Foreigners with the right to work here</span></label>
-        <label><input type="checkbox" id="jo3" value="Work permit (KITAS) can be sponsored" data-x><span>We can sponsor a work permit (KITAS)</span></label>
-        <label><input type="checkbox" id="jo4" value="Remote from anywhere" data-x><span>Remote from anywhere</span></label>
-      </div>
-      <div class="two">
-        <div><label for="jstart">Start date</label><input type="text" id="jstart" maxlength="40" placeholder="e.g. February 2027, or as soon as possible" data-x></div>
-        <div><label for="jclose">Apply by <small>(optional)</small></label><input type="text" id="jclose" maxlength="40" placeholder="e.g. 31 January 2027" data-x></div>
-      </div>
-      <label for="jben">Benefits <small>(optional)</small></label>
-      <input type="text" id="jben" maxlength="120" placeholder="e.g. health insurance, meals, transport, flexible hours" data-x>
-    </div>
-    <label for="dlink" id="dlinkl">Link to more <small>(deck, listing page, photos)</small></label>
+    <label for="dlink">Link to more <small>(deck, listing page, photos)</small></label>
     <input type="url" id="dlink" placeholder="https://">
-    <div class="jobonly">
-      <label for="japply">Or how to apply <small>(an email or WhatsApp number. It is shown on the listing)</small></label>
-      <input type="text" id="japply" maxlength="100" placeholder="e.g. jobs@company.com or WhatsApp +62 …" data-x>
-    </div>
     <label>Who should see it?</label>
     <label class="radio"><input type="radio" name="dvis" value="Public listings page and members' group" checked><span><b>Public listings page</b> and the members' group</span></label>
     <label class="radio"><input type="radio" name="dvis" value="Members only, not on the website"><span><b>Members only</b>, in the group, not on the website</span></label>
-    <label class="radio"><input type="radio" name="dvis" value="Quietly, host introduces buyers one by one"><span><b>Quietly</b>. Only the host sees it and introduces <span id="dwho">serious buyers</span> one by one</span></label>
+    <label class="radio"><input type="radio" name="dvis" value="Quietly, host introduces buyers one by one"><span><b>Quietly</b>. Only the host sees it and introduces serious buyers one by one</span></label>
     <p class="note">We read every listing before it goes up and may message you on WhatsApp with a question.</p>
     <p class="disc">Listings are posted by members. Golden Hour Club does not check, value or advise on any offer, is not a broker or agent, and takes no commission. Buyers should do their own checks and take their own legal and tax advice.</p>
-    <p class="disc jobonly">Job openings are posted by members. Golden Hour Club is not a recruiter or an employer, does not check employers or candidates, and takes no fee. Employers are responsible for following Indonesian labour and immigration rules.</p>
   </div>
   <a class="top" href="#top">↑ Go to Top</a>
 </section>
@@ -346,8 +290,6 @@
   function v(i){return ($(i).value||'').trim()}
   function chips(n){return [].slice.call(document.querySelectorAll('[data-name='+n+'] input:checked')).map(function(x){return x.value}).join(', ')}
   function rad(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:''}
-  function isJob(){return $('dealon').checked&&rad('dtype')==='Job opening'}
-  function clean(x){return String(x||'').replace(/\s*[\r\n]+\s*/g,' ').replace(/\s*\|\s*/g,' / ').replace(/\s+·\s+/g,', ').trim()}
   function upd(){
     $('pname').textContent=v('name')||'Your name';
     $('pbiz').textContent=v('biz')||'Your business';
@@ -358,17 +300,7 @@
     var n=(v('name')||'GH').split(/\s+/);$('pph').textContent=photoData?'':(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase();
     var on=$('dealon').checked;$('dealfields').style.display=on?'block':'none';
     $('psale').style.display=on?'block':'none';
-    var job=isJob();
-    [].slice.call(document.querySelectorAll('.ghc .jobonly')).forEach(function(n){n.style.display=job?'block':'none'});
-    $('dtitlel').textContent=job?'Job title':'Headline';
-    $('dtitle').placeholder=job?'e.g. Operations manager for a villa company':'e.g. 30% of a profitable padel club in Pererenan';
-    $('dpricel').innerHTML=job?'Salary or range <small>(per month, or “on request”)</small>':'Asking price <small>(or “on request”)</small>';
-    $('dprice').placeholder=job?'e.g. IDR 15 to 20 million a month':'e.g. US$ 450,000';
-    $('ddescl').textContent=job?'What the person will do':'A few lines about it';
-    $('ddesc').placeholder=job?'The main tasks, who they report to, the hours.':'What it is, sales or rent it earns, why you are selling, lease years left for property.';
-    $('dlinkl').innerHTML=job?'Link to apply <small>(job page or application form)</small>':'Link to more <small>(deck, listing page, photos)</small>';
-    $('dwho').textContent=job?'suitable candidates':'serious buyers';
-    $('psale').textContent=(job?'Hiring: ':'For sale: ')+(v('dtitle')||rad('dtype')||'your listing')+(v('dprice')?' · '+v('dprice'):'');
+    $('psale').textContent='For sale: '+(v('dtitle')||rad('dtype')||'your listing')+(v('dprice')?' · '+v('dprice'):'');
   }
   $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
   var photoData='',logoData='';
@@ -393,11 +325,9 @@
       else{$('pnote').textContent='That photo could not be used. Please try another one.'}
     };img.src=ev.target.result};r.readAsDataURL(file);
   });
-  function fields(){var o={},i=-1;[].slice.call($('f').querySelectorAll('input,textarea')).forEach(function(x){
-    if(!x.hasAttribute('data-x'))i++;
+  function fields(){var o={};[].slice.call($('f').querySelectorAll('input,textarea')).forEach(function(x,i){
     if(x.type==='file'||x.name==='ghc_trap_k7')return;var key=x.id||(x.name+'#'+i);o[key]=(x.type==='checkbox'||x.type==='radio')?x.checked:x.value});return o}
-  function restore(o){var i=-1;[].slice.call($('f').querySelectorAll('input,textarea')).forEach(function(x){
-    if(!x.hasAttribute('data-x'))i++;
+  function restore(o){[].slice.call($('f').querySelectorAll('input,textarea')).forEach(function(x,i){
     if(x.type==='file'||x.name==='ghc_trap_k7')return;var key=x.id||(x.name+'#'+i);if(!(key in o))return;
     if(x.type==='checkbox'||x.type==='radio')x.checked=!!o[key];else x.value=o[key]})}
   var ref=store('ghc-intro-ref')||'';
@@ -405,28 +335,20 @@
     $('again').style.display='block';$('go').textContent='Update my introduction'}}catch(e){}
   $('editagain').addEventListener('click',function(){$('done').style.display='none';var b=$('go');b.style.display='';b.disabled=false;b.textContent='Update my introduction';$('you').scrollIntoView({behavior:'smooth'})});
   if(location.hash==='#deal'){$('dealon').checked=true}
-  if(location.hash==='#job'){$('dealon').checked=true;$('dtjob').checked=true}
   upd();
-  if(location.hash==='#job'){setTimeout(function(){$('deal').scrollIntoView()},60)}
   $('go').addEventListener('click',function(){
     var err=$('err');err.textContent='';
     if(!v('name')||!v('wa')){err.textContent='Please add your name and WhatsApp number.';$('you').scrollIntoView({behavior:'smooth'});return}
     if(v('wa').replace(/\D/g,'').length<8){err.textContent='Please check your WhatsApp number.';return}
     if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))){err.textContent='Please check your email address.';return}
     var deal=$('dealon').checked;
-    var job=isJob();
-    if(deal&&!v('dtitle')){err.textContent=job?'Please add the job title, or untick “I have something to list”.':'Please add a headline for your listing, or untick “I have something to list”.';return}
-    if(job&&!v('dlink')&&!v('japply')){err.textContent='Please add a link, an email or a WhatsApp number so people can apply for the job.';$('japply').focus();return}
+    if(deal&&!v('dtitle')){err.textContent='Please add a headline for your listing, or untick “I have something to list”.';return}
     if(!$('agree').checked){err.textContent='Please tick the box to agree.';return}
     var L=function(k,x){return x?k+': '+x:''};
     var intro=['[INTRO] Show: '+rad('pub'),L('Photo link',v('plink')),L('Video link',v('vlink')),L('Logo link',v('llink')),
       L('Ask me about',v('ask')),L('Most Bali thing',v('bali')),L('Off work',v('off')),
       L('LinkedIn',v('li')),L('Instagram',v('ig')),L('Other',v('other'))].filter(Boolean).join(' | ');
-    var jobdesc=job?[L('Company',clean(v('jco')||v('biz'))),rad('jtype'),rad('jwhere'),rad('jlevel'),
-      L('The work',clean(v('ddesc')).slice(0,600)),L('Looking for',clean(v('jreq'))),L('Languages',chips('JLang')),L('Open to',chips('JOpen')),
-      L('Start',clean(v('jstart'))),L('Apply by',clean(v('jclose'))),L('Benefits',clean(v('jben'))),L('To apply',clean(v('japply')))].filter(Boolean).join(' · '):'';
-    var listing=job?['[LISTING] Job opening',clean(v('dtitle')),L('Location',clean(v('dloc'))),L('Price',clean(v('dprice'))),
-      jobdesc,L('Link',v('dlink')),'Visibility: '+rad('dvis')].filter(Boolean).join(' | '):deal?['[LISTING] '+(rad('dtype')||'type not chosen'),v('dtitle'),L('Location',v('dloc')),L('Price',v('dprice')),
+    var listing=deal?['[LISTING] '+(rad('dtype')||'type not chosen'),v('dtitle'),L('Location',v('dloc')),L('Price',v('dprice')),
       v('ddesc'),L('Link',v('dlink')),'Visibility: '+rad('dvis')].filter(Boolean).join(' | '):'';
     var trap=document.querySelector('[name=ghc_trap_k7]').value;
     var data={Name:v('name'),WhatsApp:v('wa'),Email:v('em'),

@@ -379,7 +379,7 @@ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:
       <div class="lcat"><h3>Shares in a business</h3><p>Selling part of a company, or looking for a partner to buy in.</p></div>
       <div class="lcat"><h3>An entire business</h3><p>Selling the whole company, from a café to a villa operator.</p></div>
       <div class="lcat"><h3>Real estate</h3><p>Villas, land, leases and commercial space.</p></div>
-      <div class="lcat"><h3>Job openings</h3><p>Hiring for your business, from a villa manager to a developer.</p></div>
+      <a class="lcat" href="/jobs" style="text-decoration:none;color:inherit;border-top:2px solid var(--sun2)"><h3>Job board</h3><p>Hiring, or looking for work? Its own board, with categories to filter. <b style="color:var(--sun)">Open the job board &rarr;</b></p></a>
     </div>
     <div class="lgrid" id="lgrid" hidden></div>
     <div class="lempty" id="lempty">The first listings are being collected now. Send yours and it appears here once approved.</div>
@@ -388,7 +388,7 @@ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:
       <li>We check it and it goes up here as you chose. Share sales stay members-only.</li>
       <li>Your listing goes up on this page and is shared in the members' group.</li>
     </ol>
-    <p style="margin-top:28px"><a class="btn" href="introduce.html#deal">Post a free listing</a> <a class="btn" href="introduce.html#job" style="margin-top:10px">Post a job opening</a></p>
+    <p style="margin-top:28px"><a class="btn" href="introduce.html#deal">Post a free listing</a> <a class="btn" href="/jobs" style="margin-top:10px">Open the job board</a></p>
   </div>
 </section>
 
@@ -585,7 +585,7 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
   var g=document.getElementById('lgrid'),e=document.getElementById('lempty');if(!g)return;
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
   fetch(EP).then(function(r){return r.json()}).then(function(j){
-    var L=(j&&j.listings)||[];if(!L.length)return;
+    var L=((j&&j.listings)||[]).filter(function(x){return !/job|available|looking for work/i.test(x.type||'')});if(!L.length)return;
     L.forEach(function(x){var c=el('div','lcard');c.appendChild(el('div','t',x.type));c.appendChild(el('h3','',x.title));
       var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
       var job=/job/i.test(x.type||'');

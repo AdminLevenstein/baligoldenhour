@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3E93ELSBJK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3E93ELSBJK');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job board · Golden Hour Club</title>
+<meta name="description" content="A free job board for Bali's business people. Post a job or say you are available for work. No fee, no commission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+.ghc{--ink:#3a2418;--mute:#8a6a55;--sun:#e8743b;--sun2:#f4a259;--peach:#fbd5b5;--cream:#fff8ef;--sand:#f6e7d4;--line:rgba(232,116,59,.28);
+ background:var(--cream);color:var(--ink);font:300 17px/1.65 'Jost',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;margin:0;padding:0 0 70px;min-height:100vh}
+.ghc *{box-sizing:border-box}
+.ghc h1,.ghc h2,.ghc h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+.ghc a{color:var(--sun)}
+.ghc .head{position:relative;background:linear-gradient(160deg,#e8743b,#f4a259 55%,#f7c873);color:#fff;padding:58px 22px 64px;text-align:center}
+.ghc .homebtn{position:absolute;top:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;color:#c2541f;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ghc .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.15)}
+.ghc .head h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1;margin:16px 0 10px}
+.ghc .head h1 em{font-style:italic;color:#fff8ef}
+.ghc .head p{max-width:600px;margin:0 auto;font-size:1.05rem}
+.ghc .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.ghc .toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:-30px auto 26px;position:relative;box-shadow:0 8px 26px rgba(58,36,24,.08)}
+.ghc .toc b{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
+.ghc .toc ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ghc .toc a{display:inline-block;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink);background:var(--sand);border-radius:999px;padding:6px 13px}
+.ghc section.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px 16px;margin:0 0 22px}
+.ghc section.card h2{font-size:2rem;line-height:1.1}
+.ghc .sub{color:var(--mute);margin:6px 0 16px;font-size:.98rem}
+.ghc .top{display:block;text-align:right;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-top:14px}
+/* doors */
+.ghc .doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.ghc .door{display:block;width:100%;text-align:left;background:var(--cream);border:2px solid #ecd6bf;border-radius:16px;padding:20px 18px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.ghc .door:hover{border-color:var(--sun2);transform:translateY(-2px)}
+.ghc .door.on{border-color:var(--sun);background:#fff3e4;box-shadow:0 8px 22px rgba(232,116,59,.18)}
+.ghc .door .ic{font-size:1.8rem;line-height:1}
+.ghc .door h3{font-size:1.6rem;margin:8px 0 4px}
+.ghc .door p{margin:0;color:var(--mute);font-size:.93rem}
+@media(max-width:640px){.ghc .doors{grid-template-columns:1fr}.ghc section.card{padding:20px 16px 12px}}
+/* board */
+.ghc .tabs{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px;margin:4px 0 14px}
+.ghc .tabs button{border:0;background:none;font:600 .88rem 'Jost',sans-serif;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+.ghc .tabs button.on{background:#fff;color:var(--sun);box-shadow:0 2px 8px rgba(58,36,24,.1)}
+.ghc .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ghc .filters button{border:1px solid #e9d5bf;background:var(--cream);border-radius:999px;padding:7px 13px;font:400 .86rem 'Jost',sans-serif;color:var(--ink);cursor:pointer}
+.ghc .filters button.on{background:var(--sun);border-color:var(--sun);color:#fff;font-weight:600}
+.ghc .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ghc .jcard{background:var(--cream);border:1px solid #f0dcc6;border-top:3px solid var(--sun2);border-radius:12px;padding:18px 18px 14px}
+.ghc .jcard .t{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.ghc .jcard h3{font-size:1.45rem;line-height:1.15;margin:6px 0 4px}
+.ghc .jcard .m{color:var(--mute);font-size:.88rem;margin:0 0 8px}
+.ghc .jcard ul{margin:0 0 8px;padding-left:18px;color:var(--mute);font-size:.9rem}
+.ghc .jcard li{margin:2px 0}
+.ghc .jcard a{font-size:.85rem;font-weight:600}
+.ghc .jempty{padding:18px 20px;background:var(--cream);border:1px dashed var(--sun2);border-radius:14px;color:var(--mute);font-size:.95rem}
+/* wizard */
+.ghc .steps{display:flex;gap:6px;margin:0 0 18px}
+.ghc .steps span{flex:1;height:5px;border-radius:5px;background:#f0dcc6}
+.ghc .steps span.on{background:var(--sun)}
+.ghc .step{display:none}
+.ghc .step.on{display:block}
+.ghc .step h3{font-size:1.6rem;margin:0 0 4px}
+.ghc label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}
+.ghc label small{font-weight:300;color:var(--mute)}
+.ghc input[type=text],.ghc input[type=url],.ghc input[type=email],.ghc input[type=tel],.ghc textarea{width:100%;font:400 16px 'Jost',sans-serif;color:var(--ink);background:var(--cream);border:1px solid #e9d5bf;border-radius:12px;padding:12px 14px;outline:none}
+.ghc input:focus,.ghc textarea:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(232,116,59,.15)}
+.ghc textarea{min-height:80px;resize:vertical}
+.ghc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.ghc .two{grid-template-columns:1fr}}
+.ghc .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ghc .chips label{margin:0;font-weight:400;font-size:.9rem;cursor:pointer}
+.ghc .chips input{position:absolute;opacity:0;pointer-events:none}
+.ghc .chips span{display:inline-block;border:1px solid #e9d5bf;background:var(--cream);border-radius:999px;padding:8px 14px}
+.ghc .chips input:checked+span{background:var(--sun);border-color:var(--sun);color:#fff;font-weight:600}
+.ghc .chips input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}
+.ghc .radio{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;font-size:.95rem;cursor:pointer}
+.ghc .radio input{margin-top:5px;accent-color:#e8743b}
+.ghc details.more{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:#fffdf9}
+.ghc details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--sun)}
+.ghc .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.ghc .btn{display:inline-block;background:linear-gradient(120deg,#e8743b,#f4a259 60%,#f7c873);color:#fff;border:0;border-radius:999px;padding:14px 30px;font:700 .82rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px rgba(232,116,59,.32);text-decoration:none}
+.ghc .btn[disabled]{opacity:.6;cursor:default}
+.ghc .ghost{background:none;border:1px solid var(--sun);color:var(--sun);border-radius:999px;padding:11px 20px;font:600 .82rem 'Jost',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ghc .err{color:#c0392b;font-size:.9rem;min-height:1em;margin-top:10px}
+.ghc .note{font-size:.84rem;color:var(--mute);margin-top:8px}
+.ghc .disc{font-size:.8rem;color:var(--mute);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px}
+.ghc .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--mute);margin:16px 0 0;cursor:pointer}
+.ghc .consent input{margin-top:5px;accent-color:#e8743b;flex:0 0 auto}
+.ghc .tip{background:#fff3e4;border-left:3px solid var(--sun2);border-radius:8px;padding:10px 12px;font-size:.88rem;color:var(--ink);margin-top:12px}
+.ghc #done{display:none;text-align:center;padding:10px 0 6px}
+.ghc #done h3{font-size:2rem;color:var(--sun)}
+.ghc .hp{display:none!important}
+.ghc .fab{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.2rem;box-shadow:0 6px 18px rgba(232,116,59,.4);z-index:20}
+</style>
+</head>
+<body style="margin:0">
+<div class="ghc" id="top">
+
+<div class="head">
+  <a class="homebtn" href="/" aria-label="Back to the Golden Hour Club home page">&larr; Home</a>
+  <span class="eyebrow">Golden Hour Club · Job board</span>
+  <h1>Hiring, or <em>looking?</em></h1>
+  <p>A free job board for Bali's business people. Post a job, or tell the room you're available. Two minutes, no fee, no commission.</p>
+</div>
+
+<div class="wrap">
+<nav class="toc">
+  <b>On this page</b>
+  <ol>
+    <li><a href="#board">Browse the board</a></li>
+    <li><a href="#post">Post in two minutes</a></li>
+    <li><a href="#how">How it works</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="board">
+  <h2>The board</h2>
+  <p class="sub">Open jobs from members and people in the room who are available for work.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-tab="job">Open jobs <span id="cjob"></span></button>
+    <button type="button" data-tab="seek">People available <span id="cseek"></span></button>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="jgrid" id="jgrid"></div>
+  <div class="jempty" id="jempty">Nothing here yet. The board has just opened, so be the first: <a href="#post">post in two minutes</a>.</div>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="post">
+  <h2>Post in two minutes</h2>
+  <p class="sub">Start with one choice. We only ask what matters for that choice.</p>
+  <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+
+  <form id="f" novalidate onsubmit="return false">
+  <div class="hp" aria-hidden="true"><input type="text" name="ghc_trap_k7" tabindex="-1" autocomplete="new-password"></div>
+
+  <!-- step 1 -->
+  <div class="step on" data-step="1">
+    <h3>What are you here for?</h3>
+    <div class="doors">
+      <button type="button" class="door" data-path="hire"><div class="ic">🤝</div><h3>I'm hiring</h3><p>Find people for your business: staff, freelancers, closers, contractors.</p></button>
+      <button type="button" class="door" data-path="seek"><div class="ic">🌅</div><h3>I'm looking for work</h3><p>Let business owners in the room know what you do and that you're available.</p></button>
+    </div>
+  </div>
+
+  <!-- step 2 -->
+  <div class="step" data-step="2">
+    <h3 id="s2h">What kind of work?</h3>
+    <p class="sub">So people can filter the board.</p>
+    <div class="chips" id="cats"></div>
+  </div>
+
+  <!-- step 3: hiring -->
+  <div class="step" data-step="3h">
+    <h3>The job</h3>
+    <p class="sub">Just the essentials. You can add more at the bottom if you like.</p>
+    <label for="htitle">Job title</label>
+    <input type="text" id="htitle" maxlength="90" placeholder="e.g. High-ticket closer">
+    <label for="hco">Your business</label>
+    <input type="text" id="hco" maxlength="80" placeholder="e.g. Utara Design">
+    <label>Where</label>
+    <div class="chips" data-name="hwhere">
+      <label><input type="radio" name="hwhere" value="Remote"><span>Remote</span></label>
+      <label><input type="radio" name="hwhere" value="Canggu"><span>Canggu</span></label>
+      <label><input type="radio" name="hwhere" value="Uluwatu"><span>Uluwatu</span></label>
+      <label><input type="radio" name="hwhere" value="Ubud"><span>Ubud</span></label>
+      <label><input type="radio" name="hwhere" value="Seminyak"><span>Seminyak</span></label>
+      <label><input type="radio" name="hwhere" value="Sanur"><span>Sanur</span></label>
+      <label><input type="radio" name="hwhere" value="Elsewhere in Bali"><span>Elsewhere in Bali</span></label>
+    </div>
+    <label>How it pays</label>
+    <div class="chips" data-name="hpay">
+      <label><input type="radio" name="hpay" value="Salary"><span>Salary</span></label>
+      <label><input type="radio" name="hpay" value="Base + commission"><span>Base + commission</span></label>
+      <label><input type="radio" name="hpay" value="Commission only"><span>Commission only</span></label>
+      <label><input type="radio" name="hpay" value="Hourly or per project"><span>Hourly or per project</span></label>
+    </div>
+    <label for="hamt">Pay range <small>(optional)</small></label>
+    <input type="text" id="hamt" maxlength="60" placeholder="e.g. 10% per close, or IDR 15 to 20 million a month">
+    <label for="hmust" id="hmustl">What candidates should have or send</label>
+    <input type="text" id="hmust" maxlength="140" placeholder="">
+    <label for="happly">How to apply</label>
+    <input type="text" id="happly" maxlength="120" placeholder="A link, an email, or a WhatsApp number">
+    <details class="more"><summary>Add more detail (optional)</summary>
+      <label>Type of job</label>
+      <div class="chips" data-name="htype">
+        <label><input type="radio" name="htype" value="Full-time"><span>Full-time</span></label>
+        <label><input type="radio" name="htype" value="Part-time"><span>Part-time</span></label>
+        <label><input type="radio" name="htype" value="Contract or freelance"><span>Contract or freelance</span></label>
+        <label><input type="radio" name="htype" value="Internship"><span>Internship</span></label>
+      </div>
+      <label for="hdesc">A few lines about the role</label>
+      <textarea id="hdesc" maxlength="500" placeholder="What they'll do, who they report to, the hours."></textarea>
+      <label>Who can apply? <small>(pick any)</small></label>
+      <div class="chips" data-name="hopen">
+        <label><input type="checkbox" value="Indonesian citizens"><span>Indonesian citizens</span></label>
+        <label><input type="checkbox" value="Foreigners with the right to work in Indonesia"><span>Foreigners with the right to work here</span></label>
+        <label><input type="checkbox" value="Work permit can be sponsored"><span>We can sponsor a work permit</span></label>
+        <label><input type="checkbox" value="Remote from anywhere"><span>Remote from anywhere</span></label>
+      </div>
+    </details>
+  </div>
+
+  <!-- step 3: looking -->
+  <div class="step" data-step="3s">
+    <h3>You, in one line</h3>
+    <p class="sub">What business owners need to know to reach out. Add more at the bottom if you like.</p>
+    <label for="stitle">What you do</label>
+    <input type="text" id="stitle" maxlength="90" placeholder="">
+    <label>Experience</label>
+    <div class="chips" data-name="sexp">
+      <label><input type="radio" name="sexp" value="Starting out"><span>Starting out</span></label>
+      <label><input type="radio" name="sexp" value="2 to 5 years"><span>2 to 5 years</span></label>
+      <label><input type="radio" name="sexp" value="5+ years"><span>5+ years</span></label>
+      <label><input type="radio" name="sexp" value="10+ years"><span>10+ years</span></label>
+    </div>
+    <label>Open to <small>(pick any)</small></label>
+    <div class="chips" data-name="sopen">
+      <label><input type="checkbox" value="Full-time"><span>Full-time</span></label>
+      <label><input type="checkbox" value="Part-time"><span>Part-time</span></label>
+      <label><input type="checkbox" value="Contract or freelance"><span>Contract or freelance</span></label>
+      <label><input type="checkbox" value="Commission"><span>Commission</span></label>
+    </div>
+    <label>Where</label>
+    <div class="chips" data-name="swhere">
+      <label><input type="radio" name="swhere" value="Remote"><span>Remote</span></label>
+      <label><input type="radio" name="swhere" value="On-site in Bali"><span>On-site in Bali</span></label>
+      <label><input type="radio" name="swhere" value="Either"><span>Either</span></label>
+    </div>
+    <label for="slink" id="slinkl">Link that shows your work <small>(optional)</small></label>
+    <input type="url" id="slink" placeholder="LinkedIn, portfolio, or a folder of call recordings">
+    <details class="more"><summary>Add more detail (optional)</summary>
+      <label for="sdesc">A few lines about you</label>
+      <textarea id="sdesc" maxlength="500" placeholder="What you're best at, a result you're proud of, what you're looking for next."></textarea>
+      <label for="swhen">Available from</label>
+      <input type="text" id="swhen" maxlength="40" placeholder="e.g. now, or February 2027">
+    </details>
+  </div>
+
+  <!-- step 4 -->
+  <div class="step" data-step="4">
+    <h3>How we reach you</h3>
+    <p class="sub">Only these two are required. They stay private unless you put them in “How to apply”.</p>
+    <div class="two">
+      <div><label for="name">Your name</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Sekar Warni"></div>
+      <div><label for="wa">WhatsApp number</label><input type="tel" id="wa" autocomplete="tel" placeholder="+62 …"></div>
+    </div>
+    <label for="em">Email <small>(optional)</small></label>
+    <input type="email" id="em" autocomplete="email" placeholder="you@company.com">
+    <label>Who should see it?</label>
+    <label class="radio"><input type="radio" name="vis" value="Public listings page and members' group" checked><span><b>Everyone</b>: on this board and in the members' group</span></label>
+    <label class="radio"><input type="radio" name="vis" value="Members only, not on the website"><span><b>Members only</b>: in the group, not on the website</span></label>
+    <label class="radio"><input type="radio" name="vis" value="Quietly, host introduces one by one"><span><b>Quietly</b>: only the host sees it and makes introductions one by one</span></label>
+    <label class="consent"><input type="checkbox" id="agree"><span>I agree this can be shown as I chose above, and that the club may message me on WhatsApp about it.</span></label>
+    <p class="disc">Posts come from members and guests. Golden Hour Club is not a recruiter, agent or employer, does not check employers or candidates, and takes no fee. Employers are responsible for following Indonesian labour and immigration rules.</p>
+    <div id="done"><h3>Thank you, it's in.</h3><p class="sub">We read every post before it goes up and may message you on WhatsApp with a question. Approved posts appear on the board above.</p><button type="button" class="ghost" id="another">Post another</button></div>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="nav" id="navbar" style="display:none">
+    <button type="button" class="ghost" id="back">← Back</button>
+    <button type="button" class="btn" id="next">Next</button>
+  </div>
+  </form>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+
+<section class="card" id="how">
+  <h2>How it works</h2>
+  <ol class="sub" style="padding-left:20px">
+    <li>Choose <b>I'm hiring</b> or <b>I'm looking for work</b>, then pick the kind of work.</li>
+    <li>Answer a few short questions. Everything else is optional.</li>
+    <li>We check it, usually within a day, and it goes up as you chose. Hiring posts show your “how to apply”. People looking for work are introduced through the host, so their numbers stay private.</li>
+  </ol>
+  <p class="sub">Want to introduce yourself to the club as well? <a href="/introduce.html">Introduce yourself</a> or list a business or property for sale.</p>
+  <a class="top" href="#top">↑ Go to Top</a>
+</section>
+</div>
+<a class="fab" href="#top" aria-label="Go to top">↑</a>
+</div>
+
+<script>
+(function(){
+  var SHEET='https://script.google.com/macros/s/AKfycbychovhA8C1z56_YCG1hk5ODFqn2PRgi98IDENh1Me4dl_iGXs6ydNgYUPsT8MT-oLQ/exec';
+  var CATS=['Sales & closing','Marketing & growth','Tech & AI','Hospitality & F&B','Property & villas','Operations & admin','Finance','Creative & content','Other'];
+  // category-specific prompts: the step-by-step changes with what you pick
+  var HINT={
+    'Sales & closing':{must:'e.g. recordings of previous closes, 2+ years in high-ticket sales',pay:'Commission only',seek:'e.g. High-ticket closer, 5 years in coaching and AI offers',link:'Link to call recordings or your track record',tip:'Tip: serious closers send recordings. Ask for them here and you save a round of calls.'},
+    'Marketing & growth':{must:'e.g. examples of campaigns you ran, ad budgets managed',seek:'e.g. Paid ads and funnels for villas and hospitality',link:'Link to campaigns or a portfolio'},
+    'Tech & AI':{must:'e.g. Python and AI automation, links to GitHub or past projects',seek:'e.g. AI automation developer, n8n and Python',link:'GitHub, portfolio or LinkedIn'},
+    'Hospitality & F&B':{must:'e.g. 2 years running a front-of-house team, own scooter',seek:'e.g. Villa manager, 6 years in Canggu',link:'LinkedIn or references'},
+    'Property & villas':{must:'e.g. knows leasehold deals in Bali, speaks Indonesian',seek:'e.g. Property sales agent, Canggu and Pererenan',link:'LinkedIn or a listings page'},
+    'Operations & admin':{must:'e.g. bookkeeping, Indonesian and English, Excel',seek:'e.g. Operations and admin, bilingual, Xero',link:'LinkedIn'},
+    'Finance':{must:'e.g. accounting qualification, Indonesian tax experience',seek:'e.g. Accountant, Indonesian tax and payroll',link:'LinkedIn'},
+    'Creative & content':{must:'e.g. a reel or portfolio of past work',seek:'e.g. Video editor and content creator',link:'Portfolio, Instagram or a reel'},
+    'Other':{must:'The one thing they must have',seek:'e.g. What you do, in one line',link:'LinkedIn or portfolio'}
+  };
+  var $=function(i){return document.getElementById(i)};
+  var form=$('f'),path='',cat='',cur='1';
+  function v(i){return ($(i).value||'').trim()}
+  function rad(n){var r=form.querySelector('input[name='+n+']:checked');return r?r.value:''}
+  function chk(n){return [].slice.call(form.querySelectorAll('[data-name='+n+'] input:checked')).map(function(x){return x.value}).join(', ')}
+  function clean(x){return String(x||'').replace(/\s*[\r\n]+\s*/g,' ').replace(/\s*\|\s*/g,' / ').replace(/\s+·\s+/g,', ').trim()}
+  // categories
+  var cw=$('cats');CATS.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="radio" name="cat"><span></span>';l.querySelector('input').value=c;l.querySelector('span').textContent=c;cw.appendChild(l)});
+  var ORDER={hire:['1','2','3h','4'],seek:['1','2','3s','4']};
+  function show(s){cur=s;[].slice.call(form.querySelectorAll('.step')).forEach(function(n){n.classList.toggle('on',n.getAttribute('data-step')===s)});
+    var i=ORDER[path||'hire'].indexOf(s);[].slice.call(document.querySelectorAll('.ghc .steps span')).forEach(function(b,k){b.classList.toggle('on',k<=i)});
+    $('navbar').style.display=s==='1'?'none':'flex';$('next').textContent=s==='4'?(path==='hire'?'Post the job':'Post my profile'):'Next';$('err').textContent='';}
+  function applyHints(){var h=HINT[cat]||HINT.Other;
+    $('hmust').placeholder=h.must;$('stitle').placeholder=h.seek;$('slinkl').innerHTML=(h.link||'Link that shows your work')+' <small>(optional)</small>';
+    var old=form.querySelector('.tip');if(old)old.parentNode.removeChild(old);
+    if(h.tip){var t=document.createElement('div');t.className='tip';t.textContent=h.tip;var tgt=path==='hire'?$('hmust'):$('slink');tgt.parentNode.insertBefore(t,tgt.nextSibling)}
+    if(path==='hire'&&h.pay&&!rad('hpay')){var p=form.querySelector('input[name=hpay][value="'+h.pay+'"]');if(p)p.checked=true}}
+  [].slice.call(document.querySelectorAll('.ghc .door')).forEach(function(d){d.addEventListener('click',function(){
+    path=d.getAttribute('data-path');[].slice.call(document.querySelectorAll('.ghc .door')).forEach(function(x){x.classList.toggle('on',x===d)});
+    $('s2h').textContent=path==='hire'?'What kind of role?':'What kind of work do you do?';show('2');})});
+  cw.addEventListener('change',function(){cat=rad('cat');applyHints();setTimeout(function(){show(path==='hire'?'3h':'3s')},180)});
+  $('back').addEventListener('click',function(){var o=ORDER[path];var i=o.indexOf(cur);if(i>0)show(o[i-1])});
+  function err(m,el){$('err').textContent=m;if(el)el.focus();return false}
+  function valid(){
+    if(cur==='2'&&!cat)return err('Please pick the kind of work.');
+    if(cur==='3h'){if(!v('htitle'))return err('Please add the job title.',$('htitle'));if(!v('hco'))return err('Please add your business name.',$('hco'));if(!v('happly'))return err('Please say how people should apply.',$('happly'))}
+    if(cur==='3s'){if(!v('stitle'))return err('Please say what you do, in one line.',$('stitle'))}
+    if(cur==='4'){if(!v('name')||!v('wa'))return err('Please add your name and WhatsApp number.',$('name'));
+      if(v('wa').replace(/\D/g,'').length<8)return err('Please check your WhatsApp number.',$('wa'));
+      if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return err('Please check your email address.',$('em'));
+      if(!$('agree').checked)return err('Please tick the box to agree.')}
+    return true}
+  $('next').addEventListener('click',function(){$('err').textContent='';if(!valid())return;
+    if(cur!=='4'){var o=ORDER[path];show(o[o.indexOf(cur)+1]);return}
+    send()});
+  function newRef(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',s='';for(var i=0;i<24;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+  function send(){
+    var L=function(k,x){return x?k+': '+x:''},desc,listing,co;
+    if(path==='hire'){co=clean(v('hco'));
+      desc=['Category: '+cat,L('Company',co),rad('htype'),rad('hpay'),L('Must have',clean(v('hmust'))),L('The role',clean(v('hdesc')).slice(0,500)),L('Open to',chk('hopen')),L('To apply',clean(v('happly')))].filter(Boolean).join(' · ');
+      listing=['[LISTING] Job opening',clean(v('htitle')),L('Location',rad('hwhere')),L('Price',clean(v('hamt'))),desc,/^https?:\/\//i.test(v('happly'))?'Link: '+v('happly'):'','Visibility: '+rad('vis')].filter(Boolean).join(' | ');
+    }else{co='';
+      desc=['Category: '+cat,rad('sexp'),L('Open to',chk('sopen')),L('About',clean(v('sdesc')).slice(0,500)),L('Available',clean(v('swhen')))].filter(Boolean).join(' · ');
+      listing=['[LISTING] Available for work',clean(v('stitle')),L('Location',rad('swhere')),desc,v('slink')?'Link: '+v('slink'):'','Visibility: '+rad('vis')].filter(Boolean).join(' | ');}
+    var trap=document.querySelector('[name=ghc_trap_k7]').value;
+    var data={Name:v('name'),WhatsApp:v('wa'),Email:v('em'),Company:co,
+      Role:path==='hire'?'JOB BOARD: HIRING':'JOB BOARD: LOOKING FOR WORK',Industry:cat,Interests:'',
+      Ideas:(trap?'[CHECK: possible bot] ':'')+listing,
+      Consent:'Job board form: agreed to be shown as chosen ('+rad('vis')+')',Ref:newRef()};
+    var b=$('next');b.disabled=true;b.textContent='Sending…';
+    fetch(SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(function(){
+      $('done').style.display='block';$('navbar').style.display='none';
+      [].slice.call($('done').parentNode.children).forEach(function(n){if(n.id!=='done')n.style.display='none'});
+      $('done').scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){b.disabled=false;b.textContent='Try again';$('err').textContent='Sorry, that didn\'t go through. Please try again, or message us on WhatsApp.'});
+  }
+  $('another').addEventListener('click',function(){location.hash='post';location.reload()});
+
+  // ---------- the board ----------
+  var EP=SHEET+'?intros=1',ALL=[],tab='job',fcat='All';
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  function kind(x){var t=String(x.type||'');if(/available|looking for work/i.test(t))return 'seek';if(/job/i.test(t))return 'job';return ''}
+  function catOf(x){var m=String(x.description||'').match(/Category:\s*([^·]+)/);return m?m[1].trim():'Other'}
+  function render(){
+    var rows=ALL.filter(function(x){return kind(x)===tab});
+    $('cjob').textContent='('+ALL.filter(function(x){return kind(x)==='job'}).length+')';
+    $('cseek').textContent='('+ALL.filter(function(x){return kind(x)==='seek'}).length+')';
+    var f=$('filters');f.innerHTML='';['All'].concat(CATS).forEach(function(c){
+      var n=c==='All'?rows.length:rows.filter(function(x){return catOf(x)===c}).length;if(c!=='All'&&!n)return;
+      var b=el('button','',c+(c==='All'?'':' ('+n+')'));b.type='button';if(c===fcat)b.className='on';
+      b.addEventListener('click',function(){fcat=c;render()});f.appendChild(b)});
+    var g=$('jgrid');g.innerHTML='';
+    rows.filter(function(x){return fcat==='All'||catOf(x)===fcat}).forEach(function(x){
+      var c=el('div','jcard');c.appendChild(el('div','t',catOf(x)));c.appendChild(el('h3','',x.title||''));
+      var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
+      var items=String(x.description||'').split(' · ').filter(function(q){return q&&!/^Category:/.test(q)});
+      if(items.length){var u=el('ul');items.forEach(function(q){u.appendChild(el('li','',q))});c.appendChild(u)}
+      if(x.link){var a=el('a','',kind(x)==='job'?'How to apply':'See their work');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
+      if(kind(x)==='seek'){c.appendChild(el('div','m','Introductions through the host.'))}
+      g.appendChild(c)});
+    $('jempty').style.display=g.children.length?'none':'block';
+  }
+  [].slice.call(document.querySelectorAll('.ghc .tabs button')).forEach(function(b){b.addEventListener('click',function(){
+    tab=b.getAttribute('data-tab');fcat='All';[].slice.call(document.querySelectorAll('.ghc .tabs button')).forEach(function(x){x.classList.toggle('on',x===b)});render()})});
+  render();
+  fetch(EP).then(function(r){return r.json()}).then(function(j){ALL=(j&&j.listings)||[];render()}).catch(function(){});
+  if(location.hash==='#hire'||location.hash==='#seek'){var d=document.querySelector('.ghc .door[data-path='+location.hash.slice(1)+']');if(d){d.click();setTimeout(function(){$('post').scrollIntoView()},60)}}
+})();
+</script>
+</body>
+</html>
