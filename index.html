@@ -194,6 +194,8 @@ textarea{min-height:70px;resize:vertical}
 .lcard .m{color:var(--mute);font-size:.88rem;margin:0 0 8px}
 .lcard p{color:var(--mute);font-size:.95rem;margin:0 0 8px}
 .lcard a{font-size:.85rem;font-weight:600}
+.lcard ul{margin:0 0 8px;padding-left:18px;color:var(--mute);font-size:.92rem}
+.lcard li{margin:2px 0}
 @media(min-width:761px) and (max-width:1440px){nav.top .links a{margin-left:14px;font-size:.72rem;letter-spacing:.05em}}
 @media(min-width:761px) and (max-width:1180px){nav.top .links a[href^="#"]:not(.join){display:none}}
 nav.top .brand{white-space:nowrap}
@@ -371,12 +373,13 @@ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:
 <section class="alt" id="listings">
   <div class="wrap center">
     <span class="eyebrow">Members' listings</span><div class="rule"></div>
-    <h2>Buying, selling, looking</h2>
-    <p class="sub">A free board for the room. Post shares, a whole business or property you want to sell. You choose who sees it: everyone, members only, or quietly through the host. No fee, no commission.</p>
+    <h2>Buying, selling, hiring</h2>
+    <p class="sub">A free board for the room. Post shares, a whole business or property you want to sell, or a job you want to fill. You choose who sees it: everyone, members only, or quietly through the host. No fee, no commission.</p>
     <div class="lcats">
       <div class="lcat"><h3>Shares in a business</h3><p>Selling part of a company, or looking for a partner to buy in.</p></div>
       <div class="lcat"><h3>An entire business</h3><p>Selling the whole company, from a café to a villa operator.</p></div>
       <div class="lcat"><h3>Real estate</h3><p>Villas, land, leases and commercial space.</p></div>
+      <div class="lcat"><h3>Job openings</h3><p>Hiring for your business, from a villa manager to a developer.</p></div>
     </div>
     <div class="lgrid" id="lgrid" hidden></div>
     <div class="lempty" id="lempty">The first listings are being collected now. Send yours and it appears here once approved.</div>
@@ -385,7 +388,7 @@ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:
       <li>We check it and it goes up here as you chose. Share sales stay members-only.</li>
       <li>Your listing goes up on this page and is shared in the members' group.</li>
     </ol>
-    <p style="margin-top:28px"><a class="btn" href="introduce.html#deal">Post a free listing</a></p>
+    <p style="margin-top:28px"><a class="btn" href="introduce.html#deal">Post a free listing</a> <a class="btn" href="introduce.html#job" style="margin-top:10px">Post a job opening</a></p>
   </div>
 </section>
 
@@ -585,8 +588,10 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
     var L=(j&&j.listings)||[];if(!L.length)return;
     L.forEach(function(x){var c=el('div','lcard');c.appendChild(el('div','t',x.type));c.appendChild(el('h3','',x.title));
       var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
-      if(x.description)c.appendChild(el('p','',x.description));
-      if(x.link){var a=el('a','','More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
+      var job=/job/i.test(x.type||'');
+      if(x.description){if(job){var u=el('ul','');String(x.description).split(' \u00b7 ').forEach(function(q){if(q)u.appendChild(el('li','',q))});c.appendChild(u)}
+        else c.appendChild(el('p','',x.description))}
+      if(x.link){var a=el('a','',job?'How to apply':'More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
       g.appendChild(c)});
     g.hidden=false;if(e)e.style.display='none';
   }).catch(function(){});
