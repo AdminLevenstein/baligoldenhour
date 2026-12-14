@@ -192,6 +192,8 @@ footer{padding:36px 22px 60px;text-align:center;color:var(--mute);font-size:.82r
 .icard .lnk{margin-top:10px;font-size:.85rem;font-weight:600;display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:520px){.igrid{grid-template-columns:1fr}}
+/* 14 Dec 2026: phone + tablet menu always visible (Nick: menu items not immediately visible on mobile) */
+@media(max-width:1180px){nav.top{flex-wrap:wrap;padding:10px 14px 8px;row-gap:8px}nav.top .links{order:3;width:100%;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}nav.top .links::-webkit-scrollbar{display:none}nav.top .links a,nav.top .links a:not(.join),nav.top .links a[href^="#"]:not(.join){display:inline-flex!important;align-items:center;flex:0 0 auto;margin-left:0;padding:8px 13px;border-radius:999px;background:rgba(30,18,10,.45);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.74rem;letter-spacing:.04em;white-space:nowrap}nav.top.solid .links a:not(.join){background:rgba(58,36,24,.07);border-color:rgba(58,36,24,.18);color:var(--ink)}nav.top .links a.join{order:-1;border-color:transparent}section[id],div[id]{scroll-margin-top:120px}}
 </style>
 </head>
 <body>
