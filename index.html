@@ -187,6 +187,9 @@ textarea{min-height:70px;resize:vertical}
 #ldone p{color:var(--mute)}
 
 /* ===== added 4 Dec 2026: approved listings ===== */
+.lhow{font-size:1.9rem;margin:56px 0 0}
+.lcats{margin-top:22px!important}
+.lcard .more{display:block;margin-top:6px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px;text-align:left}
 .lcard{background:#fff;border-radius:6px;padding:22px 22px 18px;box-shadow:0 10px 30px rgba(58,36,24,.08);border-top:2px solid var(--sun2)}
 .lcard .t{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
@@ -377,14 +380,15 @@ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:
     <span class="eyebrow">Members' listings</span><div class="rule"></div>
     <h2>Buying, selling, hiring</h2>
     <p class="sub">A free board for the room. Post shares, a whole business or property you want to sell, or a job you want to fill. You choose who sees it: everyone, members only, or quietly through the host. No fee, no commission.</p>
+    <div class="lgrid" id="lgrid" hidden></div>
+    <div class="lempty" id="lempty">The first listings are being collected now. Send yours and it appears here once approved.</div>
+    <h3 class="lhow">How to list yours</h3>
     <div class="lcats">
       <div class="lcat"><h3>Shares in a business</h3><p>Selling part of a company, or looking for a partner to buy in.</p></div>
       <div class="lcat"><h3>An entire business</h3><p>Selling the whole company, from a café to a villa operator.</p></div>
       <div class="lcat"><h3>Real estate</h3><p>Villas, land, leases and commercial space.</p></div>
       <a class="lcat" href="/jobs" style="text-decoration:none;color:inherit;border-top:2px solid var(--sun2)"><h3>Job board</h3><p>Hiring, or looking for work? Its own board, with categories to filter. <b style="color:var(--sun)">Open the job board &rarr;</b></p></a>
     </div>
-    <div class="lgrid" id="lgrid" hidden></div>
-    <div class="lempty" id="lempty">The first listings are being collected now. Send yours and it appears here once approved.</div>
     <ol class="lsteps">
       <li>Send your listing with the button below, as part of your member introduction. It takes two minutes.</li>
       <li>We check it and it goes up here as you chose. Share sales stay members-only.</li>
@@ -581,19 +585,25 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
 })();
 </script>
 <script>
-/* approved listings: shown automatically when Status = Accepted in the Requests sheet */
+/* approved listings: shown automatically when Status = Accepted in the Requests sheet.
+   15 Dec 2026: every kind is shown, job openings first, then sales, then people available. */
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbychovhA8C1z56_YCG1hk5ODFqn2PRgi98IDENh1Me4dl_iGXs6ydNgYUPsT8MT-oLQ/exec?intros=1';
   var g=document.getElementById('lgrid'),e=document.getElementById('lempty');if(!g)return;
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
+  function kind(x){var t=String(x.type||'');if(/available|looking for work/i.test(t))return 'seek';if(/job/i.test(t))return 'job';return 'sale'}
+  var ORDER={job:0,sale:1,seek:2};
   fetch(EP).then(function(r){return r.json()}).then(function(j){
-    var L=((j&&j.listings)||[]).filter(function(x){return !/job|available|looking for work/i.test(x.type||'')});if(!L.length)return;
-    L.forEach(function(x){var c=el('div','lcard');c.appendChild(el('div','t',x.type));c.appendChild(el('h3','',x.title));
+    var L=((j&&j.listings)||[]).slice();if(!L.length)return;
+    L.sort(function(a,b){return ORDER[kind(a)]-ORDER[kind(b)]});
+    L.forEach(function(x){var k=kind(x),c=el('div','lcard');
+      c.appendChild(el('div','t',k==='job'?'Job opening':k==='seek'?'Available for work':x.type));
+      c.appendChild(el('h3','',x.title));
       var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
-      var job=/job/i.test(x.type||'');
-      if(x.description){if(job){var u=el('ul','');String(x.description).split(' \u00b7 ').forEach(function(q){if(q)u.appendChild(el('li','',q))});c.appendChild(u)}
-        else c.appendChild(el('p','',x.description))}
-      if(x.link){var a=el('a','',job?'How to apply':'More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
+      if(x.description){if(k==='sale')c.appendChild(el('p','',x.description));
+        else{var u=el('ul','');String(x.description).split(' \u00b7 ').forEach(function(q){if(q&&!/^Category:/.test(q))u.appendChild(el('li','',q))});c.appendChild(u)}}
+      if(x.link){var a=el('a','',k==='job'?'How to apply':k==='seek'?'See their work':'More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
+      if(k!=='sale'){var jb=el('a','more','On the job board \u2192');jb.href='/jobs';c.appendChild(jb)}
       g.appendChild(c)});
     g.hidden=false;if(e)e.style.display='none';
   }).catch(function(){});
