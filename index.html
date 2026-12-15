@@ -603,7 +603,7 @@ function ghcWaOk(v){var d=ghcWa(v).replace(/\D/g,'');return d.length>=8&&d.lengt
       if(x.description){if(k==='sale')c.appendChild(el('p','',x.description));
         else{var u=el('ul','');String(x.description).split(' \u00b7 ').forEach(function(q){if(q&&!/^Category:/.test(q))u.appendChild(el('li','',q))});c.appendChild(u)}}
       if(x.link){var a=el('a','',k==='job'?'How to apply':k==='seek'?'See their work':'More details');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
-      if(k!=='sale'){var jb=el('a','more','On the job board \u2192');jb.href='/jobs';c.appendChild(jb)}
+      if(k!=='sale'){var jb=el('a','more','On the job board \u2192');jb.href='/jobs?job='+String(x.title||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70);c.appendChild(jb)}
       g.appendChild(c)});
     g.hidden=false;if(e)e.style.display='none';
   }).catch(function(){});

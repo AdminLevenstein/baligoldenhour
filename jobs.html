@@ -54,7 +54,10 @@
 .ghc .jcard .m{color:var(--mute);font-size:.88rem;margin:0 0 8px}
 .ghc .jcard ul{margin:0 0 8px;padding-left:18px;color:var(--mute);font-size:.9rem}
 .ghc .jcard li{margin:2px 0}
-.ghc .jcard a{font-size:.85rem;font-weight:600}
+.ghc .jcard.hit{border:2px solid var(--sun);border-top:4px solid var(--sun);box-shadow:0 10px 30px rgba(232,116,59,.25)}
+.ghc .jcard .share{display:inline-block;margin:10px 0 0;border:1px solid var(--sun2);background:#fff;color:var(--sun);border-radius:999px;padding:7px 14px;font:600 .8rem 'Jost',sans-serif;cursor:pointer}
+.ghc .jcard .share:hover{background:var(--sun);color:#fff}
+.ghc .jcard a{display:block;font-size:.85rem;font-weight:600}
 .ghc .jempty{padding:18px 20px;background:var(--cream);border:1px dashed var(--sun2);border-radius:14px;color:var(--mute);font-size:.95rem}
 /* wizard */
 .ghc .steps{display:flex;gap:6px;margin:0 0 18px}
@@ -360,6 +363,15 @@
   var EP=SHEET+'?intros=1',ALL=[],tab='job',fcat='All';
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
   function kind(x){var t=String(x.type||'');if(/available|looking for work/i.test(t))return 'seek';if(/job/i.test(t))return 'job';return ''}
+  function slug(t){return String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'job'}
+  var WANT=(new URLSearchParams(location.search).get('job')||'').toLowerCase(),SHOWN=false;
+  function shareBtn(x){var b=el('button','share','Share this job');b.type='button';
+    b.addEventListener('click',function(){var u=location.origin+'/jobs?job='+slug(x.title),t=x.title+' | Golden Hour Club job board';
+      if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}
+      var done=function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Share this job'},2200)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fb(u);done()})}else{fb(u);done()}});
+    return b}
+  function fb(u){var i=document.createElement('textarea');i.value=u;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(i)}
   function catOf(x){var m=String(x.description||'').match(/Category:\s*([^·]+)/);return m?m[1].trim():'Other'}
   function render(){
     var rows=ALL.filter(function(x){return kind(x)===tab});
@@ -371,19 +383,25 @@
       b.addEventListener('click',function(){fcat=c;render()});f.appendChild(b)});
     var g=$('jgrid');g.innerHTML='';
     rows.filter(function(x){return fcat==='All'||catOf(x)===fcat}).forEach(function(x){
-      var c=el('div','jcard');c.appendChild(el('div','t',catOf(x)));c.appendChild(el('h3','',x.title||''));
+      var c=el('div','jcard');c.id='job-'+slug(x.title);if(WANT&&slug(x.title)===WANT)c.classList.add('hit');c.appendChild(el('div','t',catOf(x)));c.appendChild(el('h3','',x.title||''));
       var m=[x.location,x.price].filter(Boolean).join(' · ');if(m)c.appendChild(el('div','m',m));
       var items=String(x.description||'').split(' · ').filter(function(q){return q&&!/^Category:/.test(q)});
       if(items.length){var u=el('ul');items.forEach(function(q){u.appendChild(el('li','',q))});c.appendChild(u)}
       if(x.link){var a=el('a','',kind(x)==='job'?'How to apply':'See their work');a.href=x.link;a.target='_blank';a.rel='noopener nofollow';c.appendChild(a)}
       if(kind(x)==='seek'){c.appendChild(el('div','m','Introductions through the host.'))}
+      c.appendChild(shareBtn(x));
       g.appendChild(c)});
     $('jempty').style.display=g.children.length?'none':'block';
   }
   [].slice.call(document.querySelectorAll('.ghc .tabs button')).forEach(function(b){b.addEventListener('click',function(){
     tab=b.getAttribute('data-tab');fcat='All';[].slice.call(document.querySelectorAll('.ghc .tabs button')).forEach(function(x){x.classList.toggle('on',x===b)});render()})});
   render();
-  fetch(EP).then(function(r){return r.json()}).then(function(j){ALL=(j&&j.listings)||[];render()}).catch(function(){});
+  fetch(EP).then(function(r){return r.json()}).then(function(j){ALL=(j&&j.listings)||[];
+    if(WANT){var hit=ALL.filter(function(x){return slug(x.title)===WANT})[0];
+      if(hit){tab=kind(hit)||'job';fcat='All';[].slice.call(document.querySelectorAll('.ghc .tabs button')).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===tab)})}}
+    render();
+    if(WANT&&!SHOWN){var c=document.getElementById('job-'+WANT);if(c){SHOWN=true;setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'center'})},80)}}
+  }).catch(function(){});
   if(location.hash==='#hire'||location.hash==='#seek'){var d=document.querySelector('.ghc .door[data-path='+location.hash.slice(1)+']');if(d){d.click();setTimeout(function(){$('post').scrollIntoView()},60)}}
 })();
 </script>
