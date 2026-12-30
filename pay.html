@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Night payment · Bali Golden Hour Club</title>
+<meta name="description" content="Pay for Business Game Night, 12 January 2027, by QRIS.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2418;--mute:#8a6a55;--sun:#e8743b;--sun2:#f4a259;--peach:#fbd5b5;--cream:#fff8ef;--sand:#f6e7d4;--line:rgba(232,116,59,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.7 'Jost',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--sun)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(255,248,239,.94);box-shadow:0 2px 18px rgba(58,36,24,.08)}
+nav a.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+nav a.brand b{color:var(--sun2)}
+nav a.back{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+header{text-align:center;padding:56px 0 24px}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:var(--sun);font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+header h1{font-size:clamp(2.4rem,6vw,3.6rem);margin:16px 0 8px}
+header p{color:var(--mute);margin:0 auto;max-width:520px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin:24px 0;box-shadow:0 10px 30px rgba(58,36,24,.06)}
+.ev{display:flex;gap:18px;align-items:flex-start}
+.date{flex:0 0 74px;text-align:center;background:linear-gradient(160deg,#f4a259,#e8743b);color:#fff;border-radius:16px;padding:10px 0;font-weight:700;line-height:1.1}
+.date span{display:block;font-size:1.9rem;font-family:'Cormorant Garamond',serif}
+.ev h2{font-size:1.8rem;line-height:1.1}
+.meta{color:var(--mute);font-size:.95rem;margin:6px 0 0}
+.price{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--sun);margin:14px 0 4px}
+.btn{display:inline-block;background:linear-gradient(120deg,#e8743b,#f4a259 60%,#f7c873);color:#fff;border:0;border-radius:999px;padding:14px 30px;font:700 .82rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;box-shadow:0 10px 30px rgba(232,116,59,.3)}
+.btn.ghost{background:#fff;color:var(--sun);border:2px solid var(--sun);box-shadow:none}
+.pay{display:none;margin-top:22px;border-top:1px dashed var(--line);padding-top:22px}
+.pay.open{display:block}
+.qr{width:280px;max-width:100%;margin:6px auto 14px;display:block;border-radius:14px;border:1px solid var(--line)}
+.qr-wait{width:260px;max-width:100%;margin:6px auto 14px;aspect-ratio:1;border:2px dashed var(--sun2);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:20px;font-size:.95rem}
+ol.steps{padding-left:22px;margin:10px 0}
+ol.steps li{margin:6px 0}
+.note{background:var(--sand);border-radius:14px;padding:14px 18px;font-size:.92rem;color:var(--ink);margin-top:14px}
+.soldout{display:inline-block;background:var(--sand);color:var(--mute);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:40px 0 60px}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="/">Bali <b>Golden Hour</b> Club</a><a class="back" href="/">← Back to the club</a></nav>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Business Game Night · 12 January 2027</span>
+  <h1>Pay for your seat</h1>
+  <p>Pay by QRIS from any Indonesian banking or e-wallet app. Your seat is confirmed once we have your receipt.</p>
+</header>
+
+<div id="events"></div>
+
+<div class="card">
+  <h3 style="font-size:1.5rem">How it works</h3>
+  <ol class="steps">
+    <li>Scan the QR code above with your banking or e-wallet app (BCA, Mandiri, GoPay, OVO, DANA and others).</li>
+    <li>Enter the amount shown, per person, and pay.</li>
+    <li>Send us your receipt with your name. We confirm your seat by WhatsApp.</li>
+  </ol>
+  <div class="note">Seats are limited and go in the order payments arrive. The venue and details are shared with confirmed guests by WhatsApp.</div>
+</div>
+
+<footer>Bali Golden Hour Club · Canggu</footer>
+</div>
+
+<script>
+/* ===== EDIT HERE ======================================================
+   QRIS_IMAGE: once InterActive approves the QR code, upload the QR image
+   to /media/ and put its path here, e.g. "media/qris.png".
+   While it is empty, the page shows "QR code coming soon".
+   RECEIPT_EMAIL: where guests send their payment receipt.
+   EVENTS: one block per paid evening. Copy a block to add the next one.
+   Set soldOut: true to close an evening.
+   ===================================================================== */
+const QRIS_IMAGE = "media/qris.png";
+const RECEIPT_EMAIL = "admin@levenstein.net";
+const EVENTS = [
+  {
+    id: "game-night-2027-01-12",
+    day: "12", month: "Jan",
+    title: "Business Game Night",
+    when: "Tuesday 12 January 2027 · 7:00 to 10:00 PM",
+    where: "Canggu (details for confirmed guests)",
+    about: "Chess and card strategy, played with chips only. No money on the table. Catering and libations included. Members and invited guests.",
+    priceIDR: 900000,
+    seats: 18,
+    soldOut: false
+  }
+];
+/* ===================================================================== */
+
+const fmt = n => "IDR " + n.toLocaleString("en-US");
+const box = document.getElementById("events");
+EVENTS.forEach(ev => {
+  const subject = encodeURIComponent("Payment receipt - " + ev.title + " - " + ev.when.split(" · ")[0]);
+  const body = encodeURIComponent("Name:\nWhatsApp number:\nNumber of seats:\n\n(Please attach your QRIS receipt.)");
+  const qr = QRIS_IMAGE
+    ? `<img class="qr" src="${QRIS_IMAGE}" alt="QRIS code for Bali Golden Hour Club">`
+    : `<div class="qr-wait">QR code coming soon.<br>Please check back shortly.</div>`;
+  const el = document.createElement("div");
+  el.className = "card";
+  el.id = ev.id;
+  el.innerHTML = `
+    <div class="ev">
+      <div class="date"><span>${ev.day}</span>${ev.month}</div>
+      <div>
+        <h2>${ev.title}</h2>
+        <p class="meta">${ev.when}<br>${ev.where} · ${ev.seats} seats</p>
+        <p>${ev.about}</p>
+        <div class="price">${fmt(ev.priceIDR)} <small style="font-size:1rem;color:var(--mute)">per person</small></div>
+        ${ev.soldOut ? `<span class="soldout">Fully booked</span>` :
+          `<button class="btn" style="display:none" onclick="document.getElementById('pay-${ev.id}').classList.toggle('open')">Pay with QRIS</button>`}
+        <div class="pay open" id="pay-${ev.id}">
+          ${qr}
+          <ol class="steps">
+            <li>Scan the code and enter <b>${fmt(ev.priceIDR)}</b> for each seat. Your app may show the name of our group's merchant account as the payee.</li>
+            <li>Take a screenshot of your receipt.</li>
+            <li><a class="btn ghost" href="mailto:${RECEIPT_EMAIL}?subject=${subject}&body=${body}">Send my receipt</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>`;
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>
